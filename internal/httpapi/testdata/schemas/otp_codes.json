@@ -1,0 +1,2 @@
+{"type":"array","items":{"type":"object","additionalProperties":false,"required":["code","received_at","from","message_id"],
+ "properties":{"code":{"type":"string"},"received_at":{"type":"integer"},"from":{"type":"string"},"message_id":{"type":"string"}}}}

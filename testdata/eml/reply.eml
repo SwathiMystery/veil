@@ -1,0 +1,79 @@
+Received: from mail-sor-f41.google.example (mail-sor-f41.google.example [209.85.220.41])
+	by mx.veil.example with ESMTPS id r1
+	for <ra+aaaaaaaaaaaaaaaaaaaa@alias.example>; Wed, 03 Dec 2025 12:00:00 +0000
+Received: by mail-sor-f41.google.example with SMTP id x1; Wed, 03 Dec 2025 11:59:59 +0000
+Authentication-Results: mx.veil.example; dkim=pass header.d=gmail.example
+Return-Path: <owner@gmail.example>
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; d=1e100.example; b=zz
+X-Google-Smtp-Source: ABC
+X-Mailer: Apple Mail (2.3774)
+User-Agent: Mozilla Thunderbird
+X-Originating-IP: [203.0.113.7]
+X-MS-Exchange-Organization-AuthAs: Internal
+X-Veil-Loop: other-instance
+Disposition-Notification-To: owner@gmail.example
+Sender: owner@gmail.example
+From: Owner Person <owner@gmail.example>
+To: "Jane Doe (jane at store.example)" <ra+aaaaaaaaaaaaaaaaaaaa@alias.example>
+Cc: ra+bbbbbbbbbbbbbbbbbbbb@alias.example, ra+zzzzzzzzzzzzzzzzzzzz@alias.example, friend@elsewhere.example
+Subject: Re: Your order 4711 has shipped
+Date: Wed, 03 Dec 2025 11:59:59 +0000
+Message-ID: <reply-1@gmail.example>
+In-Reply-To: <order-4711@store.example>
+References: <order-4711@store.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="reply-mixed"
+
+--reply-mixed
+Content-Type: multipart/alternative; boundary="reply-alt"
+
+--reply-alt
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+-- veil: forwarded for shop.k7q2@alias.example. Reply to this mail to answer from the alias. --
+
+Thanks Jane, please also loop in ra+bbbbbbbbbbbbbbbbbbbb@alias.example.
+You can reach me at owner@gmail.example or Owner@Gmail.Example.
+
+> On Mon, Jane wrote:
+> your order 4711 has shipped
+> -- veil: forwarded for shop.k7q2@alias.example. Reply to this mail to answer from the alias. --
+
+--reply-alt
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+<html><body><div data-veil-banner>-- veil: forwarded for shop.k7q2@alias.example. Reply to this mail to answer from the alias. --</div>
+<p>Thanks Jane, please also loop in <a href="mailto:ra+bbbbbbbbbbbbbbbbbbbb@alias.example">ra+bbbbbbbbbbbbbbbbbbbb@alias.example</a>.</p>
+<p>You can reach me at owner@gmail.example.</p>
+</body></html>
+
+--reply-alt--
+
+--reply-mixed
+Content-Type: application/pgp-keys; name="publickey.asc"
+Content-Disposition: attachment; filename="publickey.asc"
+Content-Transfer-Encoding: 7bit
+
+-----BEGIN PGP PUBLIC KEY BLOCK-----
+mQENBF
+-----END PGP PUBLIC KEY BLOCK-----
+
+--reply-mixed
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Disposition: attachment; filename="signature.asc"
+Content-Transfer-Encoding: 7bit
+
+-----BEGIN PGP SIGNATURE-----
+iQEz
+-----END PGP SIGNATURE-----
+
+--reply-mixed
+Content-Type: text/csv; name="orders.csv"
+Content-Disposition: attachment; filename="orders.csv"
+Content-Transfer-Encoding: base64
+
+aWQsc3RhdHVzCjQ3MTEsc2hpcHBlZAo=
+
+--reply-mixed--

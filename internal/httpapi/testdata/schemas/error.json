@@ -1,0 +1,5 @@
+{"type":"object","required":["error"],"additionalProperties":false,"properties":{
+ "error":{"type":"object","required":["code","message"],"properties":{
+   "code":{"type":"string","minLength":1},"message":{"type":"string"},
+   "fields":{"type":"object","additionalProperties":{"type":"string"}},
+   "retry_after":{"type":"integer"}}}}}

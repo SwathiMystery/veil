@@ -1,0 +1,27 @@
+# wrangler configuration for the veil Email Worker shim (docs/SPEC.md 7.3).
+# veil prints a filled-in copy at GET /v1/domains/{id}/worker; this file is the
+# template. Deploy from the directory holding worker.js:
+#
+#   npm install -g wrangler
+#   wrangler login
+#   wrangler secret put VEIL_URL        # https://veil.example.com (public_url, no trailing slash)
+#   wrangler secret put VEIL_SECRET     # the worker secret veil showed once for this domain
+#   wrangler secret put VEIL_FALLBACK   # optional, see the privacy note in worker.js
+#   wrangler deploy
+#
+# Then enable Email Routing on the zone and let veil set the catch-all to this
+# worker (it does that when the domain is created in cloudflare_worker mode).
+
+name = "veil-shim"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Email Routing only; the worker has no HTTP route.
+workers_dev = false
+
+# Secrets are set with "wrangler secret put" and never stored in this file.
+# [vars] is left empty on purpose.
+[vars]
+
+[observability]
+enabled = true

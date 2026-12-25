@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Fixture: plain login</title>
+<style>body{font:15px system-ui;margin:40px auto;max-width:360px}input{display:block;width:100%;margin:4px 0 12px;padding:8px;box-sizing:border-box}</style>
+</head>
+<body>
+<h1>Sign in to Northwind</h1>
+<form id="login" action="#" method="post">
+  <label for="email">Email address</label>
+  <input id="email" name="email" type="email">
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password">
+  <button type="submit">Sign in</button>
+  <p><a href="#">Forgot password?</a></p>
+</form>
+<p id="result"></p>
+<p class="note">Expected: email is <code>email</code> (by type; with <code>autocomplete="username"</code> it would be <code>username</code>, rule 1 wins), password is <code>password</code>, form kind <code>login</code>. Submitting with values that differ from what veil filled shows the autosave bar.</p>
+<script>
+document.getElementById("login").addEventListener("submit", function (e) {
+  e.preventDefault();
+  document.getElementById("result").textContent = "Submitted " + this.email.value + " / " + "*".repeat(this.password.value.length);
+});
+</script>
+</body>
+</html>

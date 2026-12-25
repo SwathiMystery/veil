@@ -1,0 +1,59 @@
+# veil with Docker Compose.
+#
+# First run:
+#   docker compose run --rm veil init          (interactive: asks for the master password, prints the recovery key)
+#   docker compose up -d
+#   docker compose logs veil                    (shows the setup token if the vault was created in the UI instead)
+#
+# TLS: either terminate it in front of veil (see caddy.example, keep
+# VEIL_INSECURE=1 and VEIL_TRUST_PROXY=1 and bind 8787 to localhost only), or
+# let veil fetch its own certificate with VEIL_ACME_HOST=veil.example.com and
+# publish 443 to the container's 8787.
+#
+# The port 25 mapping is only needed for native_smtp domains. Remove it for
+# Cloudflare modes. 587 (submission) is not in this release.
+
+services:
+  veil:
+    build: .
+    image: veil:latest
+    container_name: veil
+    restart: unless-stopped
+    read_only: true
+    user: "65532:65532"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      VEIL_DATA: /data
+      VEIL_LISTEN: 0.0.0.0:8787
+      # Behind a reverse proxy on the same host:
+      VEIL_INSECURE: "true"
+      VEIL_TRUST_PROXY: "true"
+      VEIL_PUBLIC_URL: https://veil.example.com
+      # Native SMTP domains only:
+      VEIL_SMTP_LISTEN: 0.0.0.0:2525
+      VEIL_SMTP_HOSTNAME: mx.example.com
+      VEIL_LOG_LEVEL: info
+      GOMEMLIMIT: 128MiB
+      # Optional: keep the service key out of the data volume.
+      # VEIL_SERVICE_KEY_FILE: /run/secrets/veil_service_key
+    ports:
+      - "127.0.0.1:8787:8787"
+      - "25:2525"
+      # - "587:587"
+    volumes:
+      - veil-data:/data
+    # secrets:
+    #   - veil_service_key
+    healthcheck:
+      test: ["/veil", "doctor", "--offline", "--data", "/data"]
+      interval: 5m
+      timeout: 20s
+      retries: 3
+
+volumes:
+  veil-data:
+
+# secrets:
+#   veil_service_key:
+#     file: ./service.key

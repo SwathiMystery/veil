@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Fixture: signup with confirm password</title>
+<style>body{font:15px system-ui;margin:40px auto;max-width:360px}input{display:block;width:100%;margin:4px 0 12px;padding:8px;box-sizing:border-box}</style>
+</head>
+<body>
+<h1>Create your account</h1>
+<form id="signup" action="#" method="post">
+  <label for="fullname">Full name</label>
+  <input id="fullname" name="fullname" type="text">
+  <label for="username">Choose a username</label>
+  <input id="username" name="username" type="text">
+  <label for="email">Email</label>
+  <input id="email" name="email" type="text" placeholder="you@example.com">
+  <label for="pw">Password</label>
+  <input id="pw" name="pw" type="password">
+  <label for="pw2">Confirm password</label>
+  <input id="pw2" name="pw2" type="password">
+  <label><input type="checkbox" name="tos" style="display:inline;width:auto"> I agree to the terms</label>
+  <button type="submit">Register</button>
+</form>
+<p id="result"></p>
+<p class="note">Expected: fullname ignored, username is <code>username</code>, email is <code>email</code> (placeholder), both password boxes are <code>new-password</code>, form kind <code>signup</code>. The inline button offers "New identity for ..." first and fills all four boxes in one pass.</p>
+<script>
+document.getElementById("signup").addEventListener("submit", function (e) {
+  e.preventDefault();
+  document.getElementById("result").textContent = "Submitted " + this.username.value + " / " + this.email.value;
+});
+</script>
+</body>
+</html>

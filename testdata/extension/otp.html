@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Fixture: one-time code</title>
+<style>body{font:15px system-ui;margin:40px auto;max-width:360px}input{display:block;width:100%;margin:4px 0 12px;padding:8px;box-sizing:border-box}</style>
+</head>
+<body>
+<h1>Two-step verification</h1>
+<form id="otp" action="#" method="post">
+  <label for="otc">Enter the 6-digit code from your authenticator app</label>
+  <input id="otc" name="otc" type="text" autocomplete="one-time-code" inputmode="numeric">
+  <button type="submit">Verify</button>
+</form>
+<h2>Email verification</h2>
+<form id="emailcode" action="#" method="post">
+  <label for="code">Verification code we emailed you</label>
+  <input id="code" name="code" type="text" maxlength="6">
+  <button type="submit">Continue</button>
+</form>
+<p class="note">Expected: both boxes are <code>totp</code>; when one is focused the form kind is <code>otp</code> and the menu shows "Fill code" and "Code from inbox".</p>
+</body>
+</html>

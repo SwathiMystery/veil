@@ -1,0 +1,4 @@
+{"type":"object","additionalProperties":false,
+ "required":["initialized","locked","unlocked_since","lock_at","device_key"],
+ "properties":{"initialized":{"type":"boolean"},"locked":{"type":"boolean"},"unlocked_since":{"type":"integer"},
+  "lock_at":{"type":"integer"},"device_key":{"type":"boolean"}}}

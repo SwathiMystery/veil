@@ -1,0 +1,9 @@
+From: robot@store.example
+To: shop.k7q2@alias.example
+Subject: Looping
+Date: Thu, 04 Dec 2025 10:00:00 +0000
+Message-ID: <loop-1@store.example>
+X-Veil-Loop: instance-abc
+Content-Type: text/plain
+
+loop

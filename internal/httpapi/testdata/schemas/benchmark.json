@@ -1,0 +1,1 @@
+{"type":"object","required":["ms"],"additionalProperties":false,"properties":{"ms":{"type":"integer"}}}

@@ -1,0 +1,11 @@
+{"type":"object","additionalProperties":false,
+ "required":["id","label","sites","username","password","totp","notes","favorite","is_default","alias","phone","fields","password_history","created_at","updated_at","deleted_at"],
+ "properties":{"id":{"type":"string"},"label":{"type":"string"},"sites":{"type":"array","items":{"type":"string"}},
+  "username":{"type":"string"},"password":{"type":"string"},
+  "totp":{"type":["object","null"],"additionalProperties":false,"required":["uri","issuer","digits","period","algorithm"],
+   "properties":{"uri":{"type":"string"},"issuer":{"type":"string"},"digits":{"type":"integer"},"period":{"type":"integer"},"algorithm":{"type":"string"}}},
+  "notes":{"type":"string"},"favorite":{"type":"boolean"},"is_default":{"type":"boolean"},
+  "alias":{"$ref":"alias_ref.json"},"phone":{"type":["object","null"]},
+  "fields":{"type":"array","items":{"$ref":"field.json"}},
+  "password_history":{"$ref":"history.json"},
+  "created_at":{"type":"integer"},"updated_at":{"type":"integer"},"deleted_at":{"type":"integer"}}}

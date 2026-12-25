@@ -1,0 +1,41 @@
+From: =?utf-8?q?Caf=C3=A9_Bl=C3=BC?= <news@cafe.example>
+To: shop.k7q2@alias.example
+Subject: =?utf-8?q?Men=C3=BC_der_Woche?=
+Date: Tue, 02 Dec 2025 08:00:00 +0000
+Message-ID: <weekly-12@cafe.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="outer-boundary-1"
+
+This is a multi-part message in MIME format.
+--outer-boundary-1
+Content-Type: multipart/alternative; boundary="inner-boundary-2"
+
+--inner-boundary-2
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Guten Morgen,
+
+das Men=C3=BC der Woche ist online. Ihr Best=C3=A4tigungscode lautet 482913.
+
+--inner-boundary-2
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+<html><head><title>Menu</title></head>
+<body style="margin:0">
+<p>Guten Morgen, das Men&uuml; der Woche ist online.</p>
+<p>Ihr Best&auml;tigungscode lautet <b>482913</b>.</p>
+</body></html>
+
+--inner-boundary-2--
+
+--outer-boundary-1
+Content-Type: application/pdf; name="menu.pdf"
+Content-Disposition: attachment; filename="menu.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQKJcOkw7zDtsOfCjEgMCBvYmoKPDwvVHlwZS9DYXRhbG9nPj4KZW5kb2JqCnRyYWls
+ZXIKPDwvUm9vdCAxIDAgUj4+CiUlRU9G
+
+--outer-boundary-1--

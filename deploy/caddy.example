@@ -1,0 +1,52 @@
+# Caddyfile for veil behind Caddy on the same host (docs/SPEC.md 4.8).
+#
+# veil runs with:
+#   listen = "127.0.0.1:8787"
+#   insecure = true          (plain HTTP is fine on loopback behind the proxy)
+#   trust_proxy = true       (required with insecure: veil then honors X-Forwarded-For
+#                             for the setup gate, unlock_from and per IP limits, and
+#                             X-Forwarded-Proto for Secure cookies)
+#   public_url = "https://veil.example.com"
+#
+# Caddy fetches and renews the certificate itself. Nothing else is needed.
+
+veil.example.com {
+	encode zstd gzip
+
+	# veil sets its own security headers (CSP, HSTS, frame-ancestors). Do not
+	# add a second CSP here.
+	reverse_proxy 127.0.0.1:8787 {
+		header_up X-Forwarded-Proto {scheme}
+		header_up X-Forwarded-For {remote_host}
+		# Cloudflare worker posts raw mail up to 25 MiB.
+		transport http {
+			read_timeout 5m
+			write_timeout 5m
+		}
+	}
+
+	request_body {
+		max_size 26MB
+	}
+
+	log {
+		output file /var/log/caddy/veil.log
+	}
+}
+
+# nginx equivalent (minimal):
+#
+#   server {
+#       listen 443 ssl http2;
+#       server_name veil.example.com;
+#       ssl_certificate     /etc/letsencrypt/live/veil.example.com/fullchain.pem;
+#       ssl_certificate_key /etc/letsencrypt/live/veil.example.com/privkey.pem;
+#       client_max_body_size 26m;
+#       location / {
+#           proxy_pass http://127.0.0.1:8787;
+#           proxy_set_header Host $host;
+#           proxy_set_header X-Forwarded-Proto $scheme;
+#           proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;  # required: without it veil sees the proxy as the client
+#           proxy_read_timeout 300s;
+#       }
+#   }

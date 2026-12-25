@@ -1,0 +1,2 @@
+{"type":"object","required":["code","expires_at"],"additionalProperties":false,
+ "properties":{"code":{"type":"string","pattern":"^[0-9]{3}-[0-9]{3}-[0-9]{3}$"},"expires_at":{"type":"integer"}}}

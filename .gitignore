@@ -1,0 +1,9 @@
+/veil
+/dist/
+*.db
+*.db-wal
+*.db-shm
+.env
+veil.toml
+/data/
+.!*!*

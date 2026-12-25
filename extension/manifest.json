@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "veil",
+  "version": "1.0.0",
+  "description": "Per-site identities with masked email, passwords and TOTP from your own veil server.",
+  "permissions": ["storage", "activeTab", "contextMenus"],
+  "optional_host_permissions": ["http://127.0.0.1/*", "http://localhost/*", "https://*/*"],
+  "background": { "service_worker": "sw.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["shared/detect.js", "shared/fill.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "options_page": "options.html",
+  "commands": {
+    "fill": {
+      "suggested_key": { "default": "Ctrl+Shift+L", "mac": "Command+Shift+L" },
+      "description": "Fill login"
+    },
+    "new-identity": {
+      "suggested_key": { "default": "Ctrl+Shift+U", "mac": "Command+Shift+U" },
+      "description": "New identity for this site"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Fixture: login inside a frame</title>
+<style>body{font:14px system-ui;margin:16px}input{display:block;width:100%;margin:4px 0 10px;padding:6px;box-sizing:border-box}</style>
+</head>
+<body>
+<form id="framelogin" action="#" method="post">
+  <label for="login">Username</label>
+  <input id="login" name="login" type="text">
+  <label for="pwd">Password</label>
+  <input id="pwd" name="pwd" type="password">
+  <button type="submit">Sign in</button>
+</form>
+<p>This page is embedded by cross-origin-iframe.html. Expected on its own: login is <code>username</code>, pwd is <code>password</code>.</p>
+<script>document.getElementById("framelogin").addEventListener("submit", function (e) { e.preventDefault(); });</script>
+</body>
+</html>

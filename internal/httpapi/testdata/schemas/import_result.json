@@ -1,0 +1,2 @@
+{"type":"object","required":["created","skipped","errors"],"additionalProperties":false,
+ "properties":{"created":{"type":"integer"},"skipped":{"type":"integer"},"errors":{"type":"array","items":{"type":"string"}}}}

@@ -1,0 +1,3 @@
+{"type":"object","required":["token","server_name","public_url"],"additionalProperties":false,
+ "properties":{"token":{"type":"string","pattern":"^veil_[A-Za-z0-9_-]{8}_[A-Za-z0-9_-]{43}$"},
+  "server_name":{"type":"string"},"public_url":{"type":"string"}}}

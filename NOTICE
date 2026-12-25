@@ -1,0 +1,37 @@
+veil
+Copyright (c) 2026 Swathi. Licensed under the MIT License (see LICENSE).
+
+This product bundles or depends on the following third party material.
+
+EFF wordlists
+  The passphrase generator embeds the EFF Short Wordlist 1 and the EFF Large
+  Wordlist (internal/gen/data/).
+  Copyright (c) Electronic Frontier Foundation.
+  Licensed under the Creative Commons Attribution 3.0 Unported License
+  (CC BY 3.0), https://creativecommons.org/licenses/by/3.0/
+  Source: https://www.eff.org/dice
+
+Go modules (statically linked into the binary)
+  modernc.org/sqlite, modernc.org/libc, modernc.org/mathutil, modernc.org/memory
+    BSD 3-Clause License, Copyright (c) The Sqlite-Go Authors / Jan Mercl
+  golang.org/x/crypto, golang.org/x/net, golang.org/x/sys, golang.org/x/term, golang.org/x/text
+    BSD 3-Clause License, Copyright (c) The Go Authors
+  github.com/emersion/go-smtp, github.com/emersion/go-sasl,
+  github.com/emersion/go-message, github.com/emersion/go-msgauth
+    MIT License, Copyright (c) Simon Ser and contributors
+  github.com/dustin/go-humanize
+    MIT License, Copyright (c) Dustin Sallings
+  github.com/mattn/go-isatty
+    MIT License, Copyright (c) Yasuhiro Matsumoto
+  github.com/ncruces/go-strftime
+    MIT License, Copyright (c) Nuno Cruces
+  github.com/remyoudompheng/bigfft
+    BSD 3-Clause License, Copyright (c) Remy Oudompheng
+  github.com/google/uuid (transitive dependency of modernc.org/sqlite only)
+    BSD 3-Clause License, Copyright (c) Google Inc.
+
+The Go standard library is licensed under the BSD 3-Clause License,
+Copyright (c) The Go Authors.
+
+The full text of each license is available in the module cache under the
+respective module path and at the project pages listed above.

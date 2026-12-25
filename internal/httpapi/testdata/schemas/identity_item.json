@@ -1,0 +1,8 @@
+{"type":"object","additionalProperties":false,
+ "required":["id","label","sites","favorite","is_default","has_password","has_totp","username","alias","phone","created_at","updated_at","deleted_at","match"],
+ "properties":{"id":{"type":"string"},"label":{"type":"string"},"sites":{"type":"array","items":{"type":"string"}},
+  "favorite":{"type":"boolean"},"is_default":{"type":"boolean"},"has_password":{"type":"boolean"},"has_totp":{"type":"boolean"},
+  "username":{"type":"string"},"alias":{"$ref":"alias_ref.json"},"phone":{"type":["object","null"]},
+  "created_at":{"type":"integer"},"updated_at":{"type":"integer"},"deleted_at":{"type":"integer"},
+  "match":{"type":"object","required":["allowed","reason"],"additionalProperties":false,
+   "properties":{"allowed":{"type":"boolean"},"reason":{"type":"string"}}}}}

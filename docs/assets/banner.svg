@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" role="img" aria-label="veil: one identity per site, none of them yours">
+  <title>veil</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0f17"/>
+      <stop offset="100%" stop-color="#141b2b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5b8cff"/>
+      <stop offset="100%" stop-color="#9ab8ff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#5b8cff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#5b8cff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="360" fill="url(#bg)"/>
+  <rect width="1280" height="360" fill="url(#glow)"/>
+  <g opacity="0.05" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="90" x2="1280" y2="90"/>
+    <line x1="0" y1="270" x2="1280" y2="270"/>
+  </g>
+
+  <text x="80" y="138" font-family="Inter, SF Pro Display, system-ui, sans-serif" font-weight="800" font-size="84" fill="#ffffff" letter-spacing="-3">veil</text>
+  <rect x="80" y="156" width="84" height="4" fill="url(#accent)" rx="2"/>
+  <text x="80" y="204" font-family="Inter, SF Pro Text, system-ui, sans-serif" font-weight="500" font-size="27" fill="#e3e8f7">One identity per site. None of them yours.</text>
+  <text x="80" y="242" font-family="Inter, SF Pro Text, system-ui, sans-serif" font-size="17" fill="#8e96b8">Masked email aliases, passwords, TOTP and a private inbox for every signup,</text>
+  <text x="80" y="266" font-family="Inter, SF Pro Text, system-ui, sans-serif" font-size="17" fill="#8e96b8">in one 14 MB binary you run yourself. Open source. No subscription.</text>
+  <g transform="translate(80, 312)" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="2.5" fill="#ffffff">
+    <text x="0" y="0">ALIASES</text>
+    <circle cx="86" cy="-4" r="2" fill="#5b8cff"/>
+    <text x="100" y="0">INBOX</text>
+    <circle cx="168" cy="-4" r="2" fill="#5b8cff"/>
+    <text x="182" y="0">REPLY AS ALIAS</text>
+    <circle cx="340" cy="-4" r="2" fill="#5b8cff"/>
+    <text x="354" y="0">PASSWORDS + TOTP</text>
+    <circle cx="552" cy="-4" r="2" fill="#5b8cff"/>
+    <text x="566" y="0">EXTENSION</text>
+    <circle cx="676" cy="-4" r="2" fill="#5b8cff"/>
+    <text x="690" y="0">CLI</text>
+  </g>
+
+  <!-- identity card mock -->
+  <g transform="translate(800, 62)">
+    <rect x="0" y="0" width="400" height="236" rx="14" fill="#121a2a" stroke="#27324a" stroke-width="1"/>
+    <text x="22" y="34" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" fill="#8e96b8">IDENTITY</text>
+    <text x="22" y="64" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#ffffff">Netflix</text>
+    <rect x="300" y="46" width="78" height="24" rx="12" fill="#1d2a44"/>
+    <text x="339" y="62" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#9ab8ff">netflix.com</text>
+
+    <g font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="13">
+      <circle cx="30" cy="100" r="4" fill="#3ddc84"/>
+      <text x="44" y="104" fill="#dfe6ff">void.herbs45@yourdomain.com</text>
+      <text x="22" y="134" fill="#8e96b8">user</text>
+      <text x="80" y="134" fill="#dfe6ff">tracewater19</text>
+      <text x="22" y="160" fill="#8e96b8">pass</text>
+      <text x="80" y="160" fill="#dfe6ff">****************</text>
+      <text x="22" y="186" fill="#8e96b8">totp</text>
+      <text x="80" y="186" fill="#dfe6ff" font-weight="700">443 826</text>
+      <text x="150" y="186" fill="#8e96b8">6 s</text>
+    </g>
+    <rect x="22" y="204" width="356" height="1" fill="#27324a"/>
+    <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#8e96b8"><text x="22" y="224">Forwarding on</text><text x="130" y="224">Policy: approval</text><text x="250" y="224">2 held</text></g>
+  </g>
+</svg>

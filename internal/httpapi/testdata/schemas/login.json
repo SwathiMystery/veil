@@ -1,0 +1,1 @@
+{"type":"object","required":["expires_at"],"additionalProperties":false,"properties":{"expires_at":{"type":"integer"}}}

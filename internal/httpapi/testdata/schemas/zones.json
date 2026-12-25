@@ -1,0 +1,1 @@
+{"type":"array","items":{"type":"object","additionalProperties":false,"required":["zone_id","name","account_id","email_routing_enabled"],"properties":{"zone_id":{"type":"string"},"name":{"type":"string"},"account_id":{"type":"string"},"email_routing_enabled":{"type":"boolean"}}}}

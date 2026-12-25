@@ -1,0 +1,1 @@
+{"type":"object","required":["ok","detail"],"additionalProperties":false,"properties":{"ok":{"type":"boolean"},"detail":{"type":"string"}}}

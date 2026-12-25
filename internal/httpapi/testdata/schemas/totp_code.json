@@ -1,0 +1,2 @@
+{"type":"object","required":["code","seconds_left"],"additionalProperties":false,
+ "properties":{"code":{"type":"string","pattern":"^[0-9]{6,10}$"},"seconds_left":{"type":"integer"},"period":{"type":"integer"},"digits":{"type":"integer"}}}

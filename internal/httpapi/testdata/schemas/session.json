@@ -1,0 +1,5 @@
+{"type":"object","additionalProperties":false,
+ "required":["authenticated","kind","scope","locked","idle_lock_seconds","public_url","version","instance_id"],
+ "properties":{"authenticated":{"enum":[true]},"kind":{"enum":["session","token"]},"scope":{"type":"string"},
+  "locked":{"type":"boolean"},"idle_lock_seconds":{"type":"integer"},"public_url":{"type":"string"},
+  "version":{"type":"string"},"instance_id":{"type":"string"}}}

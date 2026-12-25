@@ -1,0 +1,1 @@
+{"type":"object","additionalProperties":false,"required":["token","expires_at"],"properties":{"token":{"type":"string","minLength":1},"expires_at":{"type":"integer"}}}

@@ -1,0 +1,60 @@
+# veil flat configuration (docs/SPEC.md section 12).
+#
+# One "key = value" per line. Strings in double quotes, integers and
+# true/false bare, "#" starts a comment. No tables or sections. Every key
+# has a VEIL_<KEY> environment variable and a --flag on "veil serve";
+# flags beat environment, environment beats this file.
+#
+# Secrets (Cloudflare token, relay password) are NOT set here. They live
+# encrypted in the database: veil secret set cf_api_token
+
+# Address the HTTP API and web UI listen on. A non loopback address needs
+# TLS (tls_cert and tls_key, or acme_host) or insecure = true behind a
+# reverse proxy on the same machine.
+listen = "127.0.0.1:8787"
+
+# The URL users and the browser extension reach veil at. Needed for the
+# Cloudflare worker mode (the worker posts here) and for correct cookies
+# behind a proxy.
+# public_url = "https://veil.example.com"
+
+# Data directory: veil.db, service.key, cli.token, optional device.key, acme/.
+data = "./data"
+
+# TLS, pick one approach:
+# tls_cert = "/etc/veil/fullchain.pem"
+# tls_key  = "/etc/veil/privkey.pem"
+# acme_host = "veil.example.com"       # automatic Let's Encrypt; needs 443 reachable
+# insecure = true                       # plain HTTP on a non loopback listen (reverse proxy only)
+# trust_proxy = true                    # REQUIRED with insecure: honor X-Forwarded-Proto and X-Forwarded-For
+#                                       # from the proxy; without it every client looks like the proxy's
+#                                       # address (setup gate, unlock_from and per IP limits break) and
+#                                       # veil serve logs a warning. The proxy must send the headers:
+#                                       # Caddy adds them by default, nginx needs
+#                                       #   proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+#                                       #   proxy_set_header X-Forwarded-Proto $scheme;
+#                                       # A proxy that forwards no headers to the default loopback listen
+#                                       # is indistinguishable from a local client; only the warning and
+#                                       # veil doctor (check trust_proxy) catch that.
+
+# Native SMTP backend (inbound mail straight to veil). Leave unset for
+# Cloudflare modes.
+# smtp_listen = ":2525"                 # Docker maps 25 to it; with systemd and CAP_NET_BIND_SERVICE use ":25"
+# smtp_hostname = "mx.example.com"      # EHLO name and MX target; needs A/AAAA and ideally PTR
+
+# SMTP submission on 587 is not in this release.
+# submission_listen = ":587"
+
+# debug, info, warn or error.
+log_level = "info"
+
+# Only these networks may call login, unlock, recover and setup.
+# unlock_from = "127.0.0.1/32, 10.0.0.0/8"
+
+# Service key: by default <data>/service.key. A file elsewhere, or the key
+# itself as base64 in VEIL_SERVICE_KEY, keeps it apart from database backups.
+# service_key_file = "/etc/veil/service.key"
+
+# One time token the setup page needs when the first visit is not from
+# localhost. veil serve prints a random one when this is unset.
+# setup_token = "replace-with-32-random-characters"

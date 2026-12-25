@@ -1,0 +1,37 @@
+Return-Path: <bounce-123@mail.store.example>
+Received: from mail.store.example (mail.store.example [192.0.2.10])
+	by mx.veil.example with ESMTPS id abc123
+	for <shop.k7q2@alias.example>; Mon, 01 Dec 2025 10:00:00 +0000
+Received: from app01.store.example (localhost [127.0.0.1])
+	by mail.store.example with ESMTP id def456;
+	Mon, 01 Dec 2025 09:59:58 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=store.example; s=sel1;
+	h=from:to:subject:date:message-id; bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=invalidsignaturebytes==
+ARC-Seal: i=1; a=rsa-sha256; t=1733046000; cv=none; d=store.example; s=arc; b=xx
+ARC-Message-Signature: i=1; a=rsa-sha256; d=store.example; s=arc; b=yy
+ARC-Authentication-Results: i=1; mx.store.example; spf=pass
+Authentication-Results: mx.veil.example; dkim=pass header.d=forged.example
+Authentication-Results: mx.other.example; spf=pass smtp.mailfrom=store.example
+Received-SPF: pass (mail.store.example: domain of bounce-123@mail.store.example designates 192.0.2.10 as permitted sender)
+X-Original-To: shop.k7q2@alias.example
+X-Original-Sender: jane@store.example
+Disposition-Notification-To: jane@store.example
+Sender: bounce-123@mail.store.example
+From: "Jane Doe (security at bank.example)" <jane@store.example>
+Reply-To: Support Team <support@store.example>
+To: shop.k7q2@alias.example
+Subject: Your order 4711 has shipped
+Date: Mon, 01 Dec 2025 09:59:58 +0000
+Message-ID: <order-4711@store.example>
+List-Unsubscribe: <mailto:unsub@store.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Hello,
+
+your order 4711 has shipped and should arrive on Wednesday.
+
+Regards,
+Jane

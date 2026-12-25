@@ -1,0 +1,56 @@
+name: Bug report
+description: Something in veil is not working as expected
+labels: ["bug", "triage"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: veil version
+      description: Output of `veil version`
+      placeholder: "veil v0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Setup, init, serve
+        - Web UI
+        - Browser extension
+        - CLI
+        - Email, Cloudflare rules mode
+        - Email, Cloudflare worker mode
+        - Email, native SMTP mode
+        - Reverse alias replies, compose, outbox
+        - Vault, unlock, recovery
+        - Import or export
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      placeholder: "macOS 15 arm64, Docker on Ubuntu 24.04, ..."
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Be specific. Include the exact command, click or mail that triggered it.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or output
+      description: Server log lines, `veil doctor` output, browser console. Remove addresses and tokens.
+      render: shell

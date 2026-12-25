@@ -1,0 +1,1 @@
+{"type":"object","additionalProperties":false,"required":["script","wrangler_toml","secret_set"],"properties":{"script":{"type":"string"},"wrangler_toml":{"type":"string"},"secret_set":{"type":"boolean"}}}

@@ -1,0 +1,21 @@
+Received: from mail.store.example (mail.store.example [192.0.2.10])
+	by mx.cloudflare.net with ESMTPS id abc123
+	for <shop.k7q2@alias.example>; Thu, 24 Dec 2026 09:15:00 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=store.example; s=sel1;
+	h=from:to:subject:date:message-id; bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=dGVzdA==
+From: "Jane Doe" <jane@store.example>
+To: shop.k7q2@alias.example
+Subject: Your order 1234 has shipped
+Date: Thu, 24 Dec 2026 09:14:58 +0000
+Message-ID: <order-1234@store.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Your order 1234 has shipped. Your tracking code is 778899.
+
+Thanks,
+The Store

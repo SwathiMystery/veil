@@ -1,0 +1,7 @@
+{"type":"object","required":["items","next_cursor"],"additionalProperties":false,
+ "properties":{"next_cursor":{"type":"string"},"items":{"type":"array","items":{"type":"object",
+  "required":["id","alias_id","identity_label","alias_address","contact","channel","direction","status","subject","snippet","has_attachments","read","auth_results","received_at"],
+  "properties":{"id":{"type":"string"},"alias_id":{"type":"string"},"identity_label":{"type":"string"},"alias_address":{"type":"string"},
+   "contact":{"type":["object","null"]},"channel":{"type":"string"},"direction":{"type":"string"},"status":{"type":"string"},
+   "subject":{"type":"string"},"snippet":{"type":"string"},"has_attachments":{"type":"boolean"},"read":{"type":"boolean"},
+   "auth_results":{"type":"string"},"received_at":{"type":"integer"}}}}}}

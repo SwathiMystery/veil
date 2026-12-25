@@ -1,0 +1,3 @@
+{"type":"object","additionalProperties":false,"required":["id","kind","label","value","sensitive","position"],
+ "properties":{"id":{"type":"string"},"kind":{"enum":["text","note","address","date","url"]},"label":{"type":"string"},
+  "value":{"type":"string"},"sensitive":{"type":"boolean"},"position":{"type":"integer"}}}

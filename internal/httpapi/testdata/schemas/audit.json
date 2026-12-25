@@ -1,0 +1,2 @@
+{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","at","actor","event","detail"],
+ "properties":{"id":{"type":"integer"},"at":{"type":"integer"},"actor":{"type":"string"},"event":{"type":"string"},"detail":{"type":"string"}}}}

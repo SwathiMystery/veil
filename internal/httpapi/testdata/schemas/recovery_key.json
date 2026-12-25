@@ -1,0 +1,2 @@
+{"type":"object","required":["recovery_key"],"additionalProperties":false,
+ "properties":{"recovery_key":{"type":"string","minLength":43}}}

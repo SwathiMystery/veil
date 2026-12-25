@@ -1,0 +1,3 @@
+{"type":"object","required":["username","email","password","totp"],"additionalProperties":false,
+ "properties":{"username":{"type":"string"},"email":{"type":"string"},"password":{"type":"string"},
+  "totp":{"type":["object","null"],"required":["code","seconds_left"],"properties":{"code":{"type":"string"},"seconds_left":{"type":"integer"}}}}}

@@ -1,0 +1,7 @@
+folder,favorite,type,name,notes,fields,reprompt,login_uri,login_username,login_password,login_totp
+Shopping,1,login,Example Shop,"Order history lives here.
+Second line.",member_id: 4421,0,https://shop.example.com/login,ann@example.com,Tr0ub4dor&3,otpauth://totp/Example%20Shop:ann%40example.com?secret=JBSWY3DPEHPK3PXP&issuer=Example%20Shop
+,0,login,Forum,,,0,https://forum.example.org/,ann_forum,correct horse battery staple,
+,0,note,Wifi code,The garage wifi is 1234abcd,,0,,,,
+,0,card,Visa,,,0,,,,
+,0,login,Bank,Phone banking PIN is in the card field,,0,https://bank.example.net/auth?next=/home,ann.b,S3cure!Pass,JBSW Y3DP EHPK 3PXP

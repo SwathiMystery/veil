@@ -1,0 +1,3 @@
+{"type":"object","required":["format","version","exported_at","instance_id","identities"],
+ "properties":{"format":{"enum":["veil"]},"version":{"type":"string"},"exported_at":{"type":"integer"},"instance_id":{"type":"string"},
+  "identities":{"type":"array","items":{"$ref":"identity_detail.json"}},"messages":{"type":"array"}}}

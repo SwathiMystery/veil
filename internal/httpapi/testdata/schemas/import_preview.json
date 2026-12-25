@@ -1,0 +1,9 @@
+{"type":"object","required":["upload_id","detected_format","columns","preview","suggested_mapping"],"additionalProperties":false,
+ "properties":{"upload_id":{"type":"string","pattern":"^[a-z2-7]{26}$"},
+  "detected_format":{"enum":["bitwarden","onepassword","chrome","lastpass","generic"]},
+  "columns":{"type":"array","items":{"type":"string"}},
+  "preview":{"type":"array","items":{"type":"array","items":{"type":"string"}}},
+  "suggested_mapping":{"type":"object","additionalProperties":{"type":"string"},
+   "properties":{"label":{"type":"string"},"sites":{"type":"string"},"username":{"type":"string"},"email":{"type":"string"},
+    "password":{"type":"string"},"notes":{"type":"string"},"totp":{"type":"string"},"favorite":{"type":"string"}}},
+  "rows":{"type":"integer"}}}

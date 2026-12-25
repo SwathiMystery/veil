@@ -1,0 +1,12 @@
+{
+  "description": "Request deploy/cloudflare/worker.js sends to POST /ingress/cloudflare for simple.eml. x-veil-sig = hex HMAC-SHA256(secret, ts + LF + from + LF + to + LF + sha256hex(body)).",
+  "secret": "test-secret",
+  "body_file": "simple.eml",
+  "headers": {
+    "content-type": "message/rfc822",
+    "x-veil-ts": "1798362900",
+    "x-veil-from": "jane@store.example",
+    "x-veil-to": "shop.k7q2@alias.example",
+    "x-veil-sig": "a0c47b45f5a2592c180dfa07379bcc7da2b9cdd53468a032f5bda305a9565b8e"
+  }
+}

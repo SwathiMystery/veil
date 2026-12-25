@@ -1,0 +1,1 @@
+{"type":"object","additionalProperties":false,"required":["id","reverse_alias"],"properties":{"id":{"type":"string"},"reverse_alias":{"type":"string"}}}

@@ -1,0 +1,2 @@
+{"type":"object","required":["token"],"additionalProperties":false,
+ "properties":{"token":{"type":"string","pattern":"^veil_[A-Za-z0-9_-]{8}_[A-Za-z0-9_-]{43}$"}}}

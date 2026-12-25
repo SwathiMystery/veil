@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>veil</title>
+<link rel="stylesheet" href="/app/app.css?v=__BUILD__">
+<link rel="icon" href="data:,">
+</head>
+<body>
+
+<header class="topbar hidden" id="topbar">
+  <span class="brand">veil</span>
+  <nav class="nav" id="nav">
+    <a href="#/identities" data-nav="identities">Identities</a>
+    <a href="#/inbox" data-nav="inbox">Inbox<span class="badge zero" id="requests-badge">0</span></a>
+    <a href="#/settings" data-nav="settings">Settings</a>
+  </nav>
+  <div class="vault-state">
+    <span class="pill grey hidden" id="locked-pill">Locked</span>
+    <button class="small" id="lock-btn" type="button">Lock</button>
+    <button class="small ghost" id="logout-btn" type="button">Log out</button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<div id="toasts" aria-live="polite"></div>
+
+<dialog id="unlock-dialog">
+  <h2>Vault locked</h2>
+  <p class="help">Enter the master password to continue.</p>
+  <form id="unlock-dialog-form" method="dialog">
+    <div class="field">
+      <label for="unlock-dialog-password">Master password</label>
+      <input id="unlock-dialog-password" type="password" autocomplete="current-password" required>
+    </div>
+    <div class="error" id="unlock-dialog-error"></div>
+    <div class="buttons">
+      <button type="button" id="unlock-dialog-cancel">Cancel</button>
+      <button type="submit" class="primary">Unlock</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirm-dialog">
+  <h2 id="confirm-title">Confirm</h2>
+  <p id="confirm-text"></p>
+  <div class="buttons">
+    <button type="button" id="confirm-cancel">Cancel</button>
+    <button type="button" id="confirm-ok" class="primary">OK</button>
+  </div>
+</dialog>
+
+<dialog id="modal-dialog">
+  <h2 id="modal-title"></h2>
+  <div id="modal-body"></div>
+  <div class="error" id="modal-error"></div>
+  <div class="buttons" id="modal-buttons"></div>
+</dialog>
+
+<template id="tpl-recovery">
+  <div class="card">
+    <h2>Your recovery key</h2>
+    <p>Write this key down or store it in a safe place. It is shown only once.</p>
+    <div class="keybox" data-slot="key"></div>
+    <div class="row">
+      <button type="button" data-slot="download">Download kit</button>
+      <button type="button" data-slot="copy">Copy</button>
+    </div>
+    <h3>Confirm you saved it</h3>
+    <p class="help">Type the three groups asked for below.</p>
+    <div class="grid2" data-slot="checks"></div>
+    <div class="error" data-slot="error"></div>
+    <div class="row between">
+      <span class="help">Losing both your password and this key means the vault cannot be recovered.</span>
+      <button type="button" class="primary" data-slot="continue" disabled>Continue</button>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-field-row">
+  <div class="field-row">
+    <div class="name" data-slot="name"></div>
+    <div class="value" data-slot="value"></div>
+    <div class="ops" data-slot="ops"></div>
+  </div>
+</template>
+
+<script defer src="/app/app.js?v=__BUILD__"></script>
+<script defer src="/app/views/setup.js?v=__BUILD__"></script>
+<script defer src="/app/views/unlock.js?v=__BUILD__"></script>
+<script defer src="/app/views/identities.js?v=__BUILD__"></script>
+<script defer src="/app/views/identity.js?v=__BUILD__"></script>
+<script defer src="/app/views/inbox.js?v=__BUILD__"></script>
+<script defer src="/app/views/requests.js?v=__BUILD__"></script>
+<script defer src="/app/views/trash.js?v=__BUILD__"></script>
+<script defer src="/app/views/settings.js?v=__BUILD__"></script>
+</body>
+</html>

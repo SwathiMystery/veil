@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Fixture: shadow DOM form</title>
+<style>body{font:15px system-ui;margin:40px auto;max-width:360px}</style>
+</head>
+<body>
+<h1>Account</h1>
+<auth-widget id="widget"></auth-widget>
+<p class="note">The form lives in an open shadow root. Expected: suser is <code>username</code>, spass is <code>password</code>, form kind <code>login</code>; the inline button appears on focus inside the shadow tree.</p>
+<script>
+customElements.define("auth-widget", class extends HTMLElement {
+  connectedCallback() {
+    var root = this.attachShadow({ mode: "open" });
+    var style = document.createElement("style");
+    style.textContent = "input{display:block;width:100%;margin:4px 0 12px;padding:8px;box-sizing:border-box}";
+    var form = document.createElement("form");
+    form.id = "shadowlogin";
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    function field(id, label, type) {
+      var l = document.createElement("label"); l.htmlFor = id; l.textContent = label;
+      var i = document.createElement("input"); i.id = id; i.name = id; i.type = type;
+      form.append(l, i);
+    }
+    field("suser", "Username", "text");
+    field("spass", "Password", "password");
+    var b = document.createElement("button"); b.type = "submit"; b.textContent = "Sign in";
+    form.append(b);
+    root.append(style, form);
+  }
+});
+</script>
+</body>
+</html>

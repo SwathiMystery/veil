@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>veil options</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body class="options">
+<h1>veil</h1>
+<section id="pair">
+<p class="muted">Pair this browser with your veil server. In the dashboard open Settings, Extension, and press "Pair a browser" to get a code.</p>
+<form id="form">
+<label for="server">Server URL</label>
+<input id="server" type="url" placeholder="https://veil.example.com" required>
+<label for="code">Pairing code</label>
+<input id="code" placeholder="123-456-789" autocomplete="off" required>
+<button id="save" type="submit">Save and pair</button>
+<p id="status"></p>
+</form>
+</section>
+<section id="paired" hidden>
+<p>Paired with <strong id="pname"></strong> at <code id="purl"></code>.</p>
+<p id="vstatus" class="muted"></p>
+<button id="unpair" class="s">Unpair this browser</button>
+</section>
+<h2>Where veil runs</h2>
+<label><input id="off" type="checkbox" style="width:auto;margin-right:6px">Turn veil off on every site</label>
+<p class="muted">Sites turned off from the popup:</p>
+<ul id="sites"></ul>
+<script src="shim.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Fixture: search box decoys</title>
+<style>body{font:15px system-ui;margin:40px auto;max-width:520px}input{display:block;width:100%;margin:4px 0 12px;padding:8px;box-sizing:border-box}header input{display:inline;width:200px}</style>
+</head>
+<body>
+<header>
+  <input type="search" name="sitesearch" placeholder="Search">
+  <input type="text" name="q" placeholder="Search products" aria-label="Search products">
+  <input type="text" id="promo" name="promo_code" placeholder="Promo code" maxlength="8">
+  <input type="text" id="zip" name="zipcode" placeholder="ZIP code" maxlength="5">
+</header>
+<h1>Member login</h1>
+<form id="memberlogin" action="#" method="post">
+  <label for="member">Member ID</label>
+  <input id="member" name="member" type="text">
+  <label for="secret">Password</label>
+  <input id="secret" name="secret" type="password">
+  <button type="submit">Log in</button>
+</form>
+<p class="note">Expected: the four header boxes are ignored (type=search, the search bag, promo, zip), member is <code>username</code>, secret is <code>password</code>, form kind <code>login</code>.</p>
+<script>document.getElementById("memberlogin").addEventListener("submit", function (e) { e.preventDefault(); });</script>
+</body>
+</html>

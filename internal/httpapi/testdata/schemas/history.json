@@ -1,0 +1,2 @@
+{"type":"array","items":{"type":"object","additionalProperties":false,"required":["password","replaced_at"],
+ "properties":{"password":{"type":"string"},"replaced_at":{"type":"integer"}}}}

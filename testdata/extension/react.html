@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Fixture: React style controlled inputs</title>
+<style>body{font:15px system-ui;margin:40px auto;max-width:400px}input{display:block;width:100%;margin:4px 0 12px;padding:8px;box-sizing:border-box}.mirror{color:#555;font-size:13px}</style>
+</head>
+<body>
+<h1>Log in</h1>
+<form id="react" action="#" method="post">
+  <label for="user">Username or email</label>
+  <input id="user" name="user" type="text">
+  <div class="mirror">state: <span id="m-user"></span></div>
+  <label for="pass">Password</label>
+  <input id="pass" name="pass" type="password">
+  <div class="mirror">state: <span id="m-pass"></span></div>
+  <button type="submit">Log in</button>
+</form>
+<button id="naive" type="button">Naive fill (shows the revert)</button>
+<p class="note">The first box is classified <code>email</code> because its label says "or email" and the email bag rule comes before the username rule. Each input is "controlled": a value tracker on the element instance mirrors React's. A value written through <code>element.value</code> is reverted on the next input event; a value written through the prototype setter reaches the component state shown under each box. Expected after a veil fill: both state lines show the filled values.</p>
+<script>
+function controlled(id, mirrorId) {
+  var node = document.getElementById(id), mirror = document.getElementById(mirrorId);
+  var desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+  var state = "", tracked = desc.get.call(node);
+  Object.defineProperty(node, "value", {
+    configurable: true,
+    get: function () { return desc.get.call(this); },
+    set: function (v) { tracked = String(v); desc.set.call(this, v); }
+  });
+  function render() { if (desc.get.call(node) !== state) node.value = state; mirror.textContent = state; }
+  node.addEventListener("input", function () {
+    var current = desc.get.call(node);
+    if (current === tracked) { render(); return; }
+    tracked = current; state = current; render();
+  });
+  render();
+}
+controlled("user", "m-user");
+controlled("pass", "m-pass");
+document.getElementById("naive").addEventListener("click", function () {
+  var u = document.getElementById("user");
+  u.value = "naive@example.com";
+  u.dispatchEvent(new Event("input", { bubbles: true }));
+});
+document.getElementById("react").addEventListener("submit", function (e) { e.preventDefault(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+name: Feature request
+description: Propose something veil should do
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: How should it work? Check docs/SPEC.md and the roadmap in README.md first; say so if it is already planned and you want to move it up.
+    validations:
+      required: true
+  - type: dropdown
+    id: software
+    attributes:
+      label: Is this software or a service?
+      description: veil only ships software it can run on your machine. Data broker removal, VPN, insurance, eSIM and card issuance are out of scope.
+      options:
+        - Software that runs inside veil
+        - Integration with a service through the user's own account (Twilio, Cloudflare, ...)
+        - Not sure
+    validations:
+      required: true

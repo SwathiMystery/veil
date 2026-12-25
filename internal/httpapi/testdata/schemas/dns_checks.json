@@ -1,0 +1,1 @@
+{"type":"array","items":{"type":"object","additionalProperties":false,"required":["check","ok","expected","found","help"],"properties":{"check":{"enum":["mx","spf","dkim","dmarc","cf_routing","cf_catch_all","worker_reachable","ptr"]},"ok":{"type":"boolean"},"expected":{"type":"string"},"found":{"type":"string"},"help":{"type":"string"}}}}

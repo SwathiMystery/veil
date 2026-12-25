@@ -1,0 +1,1 @@
+{"type":"object","additionalProperties":false,"required":["message_id","outbox_id"],"properties":{"message_id":{"type":"string"},"outbox_id":{"type":"string"}}}

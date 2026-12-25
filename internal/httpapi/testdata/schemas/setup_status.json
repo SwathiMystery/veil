@@ -1,0 +1,2 @@
+{"type":"object","required":["initialized","needs_token"],"additionalProperties":false,
+ "properties":{"initialized":{"type":"boolean"},"needs_token":{"type":"boolean"}}}

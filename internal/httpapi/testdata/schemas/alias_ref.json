@@ -1,0 +1,4 @@
+{"type":["object","null"],"additionalProperties":false,
+ "required":["id","address","status","policy","forward","domain_backend"],
+ "properties":{"id":{"type":"string"},"address":{"type":"string"},"status":{"enum":["active","disabled","deleted"]},
+  "policy":{"enum":["unrestricted","approval","locked"]},"forward":{"type":"boolean"},"domain_backend":{"type":"string"}}}

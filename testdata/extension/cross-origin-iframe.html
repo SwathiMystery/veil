@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Fixture: cross-origin iframe login</title>
+<style>body{font:15px system-ui;margin:40px auto;max-width:520px}iframe{width:100%;height:220px;border:2px dashed #999}</style>
+</head>
+<body>
+<h1>Partner checkout</h1>
+<p>The login form below is served from another host. veil must refuse to fill it from the inline button and report "Blocked: this frame belongs to another site". The popup may still fill it because the popup is trusted UI.</p>
+<iframe src="http://127.0.0.1:8000/iframe-login.html" title="login frame"></iframe>
+<p class="note">Serve this directory with <code>python3 -m http.server 8000</code> and open <code>http://localhost:8000/cross-origin-iframe.html</code>: localhost and 127.0.0.1 are different registrable hosts, so the server answers <code>match.allowed=false</code> with reason <code>cross_origin_frame</code>. The top page has no fields of its own.</p>
+</body>
+</html>

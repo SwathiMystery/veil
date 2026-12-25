@@ -1,0 +1,2 @@
+{"type":"object","additionalProperties":{"type":"string"},
+ "required":["idle_lock_seconds","default_domain_id","default_destination_id","default_policy","default_forward","default_alias_format","default_keep_copy","password_length","password_symbols","display_name_mode","banner_enabled","reverse_alias_include_sender","egress_mode","relay_host","relay_port","relay_username","relay_tls","relay_signs","cf_account_id","cf_authserv_id"]}

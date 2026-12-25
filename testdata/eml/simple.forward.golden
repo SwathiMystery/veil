@@ -1,0 +1,32 @@
+Received: from smtp by mx.veil.example (veil) for <shop.k7q2@alias.example>;
+ Sat, 06 Dec 2025 09:30:00 +0000
+Authentication-Results: mx.veil.example; dkim=fail header.d=store.example;
+ dmarc=fail header.from=store.example
+X-Veil-Alias: shop.k7q2@alias.example
+X-Veil-Contact: ra+aaaaaaaaaaaaaaaaaaaa@alias.example
+X-Veil-Loop: instance-abc
+Reply-To: <ra+cccccccccccccccccccc@alias.example>
+From: "Jane Doe (jane at store.example)"
+ <ra+aaaaaaaaaaaaaaaaaaaa@alias.example>
+Received: from mail.store.example (mail.store.example [192.0.2.10])
+	by mx.veil.example with ESMTPS id abc123
+	for <shop.k7q2@alias.example>; Mon, 01 Dec 2025 10:00:00 +0000
+Received: from app01.store.example (localhost [127.0.0.1])
+	by mail.store.example with ESMTP id def456;
+	Mon, 01 Dec 2025 09:59:58 +0000
+Authentication-Results: mx.other.example; spf=pass smtp.mailfrom=store.example
+To: shop.k7q2@alias.example
+Subject: Your order 4711 has shipped
+Date: Mon, 01 Dec 2025 09:59:58 +0000
+Message-ID: <order-4711@store.example>
+List-Unsubscribe: <mailto:unsub@store.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Hello,
+
+your order 4711 has shipped and should arrive on Wednesday.
+
+Regards,
+Jane
