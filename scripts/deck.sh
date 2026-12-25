@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # scripts/deck.sh: render docs/deck/deck.html to docs/veil-overview.pdf and
-# docs/assets/overview-cover-light.png with headless Chrome. Run after editing the deck
+# docs/assets/deck-cover-light.png with headless Chrome. Run after editing the deck
 # or replacing a screenshot in docs/assets (the deck copies them).
 set -euo pipefail
 REPO=$(cd "$(dirname "$0")/.." && pwd)
@@ -14,5 +14,5 @@ cp ../assets/screens/identities-light.png ./identities.png; cp ../assets/screens
 "$CHROME" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=3000 \
   --print-to-pdf="$REPO/docs/veil-overview.pdf" "file://$PWD/deck.html" 2>/dev/null
 "$CHROME" --headless=new --disable-gpu --hide-scrollbars --window-size=1280,720 --virtual-time-budget=2000 \
-  --screenshot="$REPO/docs/assets/overview-cover-light.png" "file://$PWD/deck.html" 2>/dev/null
-ls -la "$REPO/docs/veil-overview.pdf" "$REPO/docs/assets/overview-cover-light.png"
+  --screenshot="$REPO/docs/assets/deck-cover-light.png" "file://$PWD/deck.html" 2>/dev/null
+ls -la "$REPO/docs/veil-overview.pdf" "$REPO/docs/assets/deck-cover-light.png"

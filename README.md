@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="docs/assets/hero-light.svg" alt="veil: one identity per site, none of them yours" width="100%">
+  <img src="docs/assets/banner-light.svg" alt="veil: a new email and password for every website you use" width="100%">
 </p>
 
 <div align="center">
 
 # veil
 
-### *Every signup gets its own email, password and 2FA. None of it is yours to leak.*
+### *A new email address and password for every website you use.*
 
-Self-hosted identity masking. One 14 MB binary. Your domain. Your machine. Free.
+Masked email, passwords and two-factor codes, on your own domain, in one small program you run yourself. Free and open source.
 
 [![CI](https://github.com/SwathiMystery/veil/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SwathiMystery/veil/actions/workflows/ci.yml?query=branch%3Amain)
 [![Release](https://img.shields.io/github/v/release/SwathiMystery/veil?include_prereleases&sort=semver)](https://github.com/SwathiMystery/veil/releases)
@@ -83,7 +83,7 @@ A seeded instance at <http://127.0.0.1:8787>, password `demo-master-password-1`.
 </table>
 
 <p align="center">
-  <a href="docs/veil-overview.pdf"><img src="docs/assets/overview-cover-light.png" alt="veil overview deck" width="640"></a><br>
+  <a href="docs/veil-overview.pdf"><img src="docs/assets/deck-cover-light.png" alt="veil overview deck" width="640"></a><br>
   <sub>Prefer slides? <a href="docs/veil-overview.pdf">Eleven pages</a> on the problem, the product, security and who else does this.</sub>
 </p>
 
@@ -118,7 +118,7 @@ Good products, all of them rented. Prices from each vendor's own page, 25 Dec 20
 | IronVest, MySudo | $40 to $180 a year | Theirs |
 | **veil** | **$0, MIT.** A domain, and a $4 VPS if you want it online | **Your machine** |
 
-What veil adds: one identity per site rather than a bare alias, a vault file you own, forwarding you can switch off per alias, reverse aliases, sender approval, an API and a CLI. What they keep: real phone numbers today, data broker removal and insurance, shared domains with zero setup. The full table with features and sources: [docs/COMPARISON.md](docs/COMPARISON.md).
+What veil adds: a full login per site (email, username, password, two-factor) rather than a bare alias, a vault file you own, forwarding you can switch off per alias, reverse aliases, sender approval, an API and a CLI. What they keep: real phone numbers today, data broker removal and insurance, shared domains with zero setup. The full table with features and sources: [docs/COMPARISON.md](docs/COMPARISON.md).
 
 ---
 

@@ -22,7 +22,7 @@ Plenty of products, and most of them are worth the money if you want someone els
 ### What veil does that most of them do not
 
 - **It costs nothing, and stays that way.** MIT licensed. Your only bills are a domain you probably already own and, if you want the inbox reachable from anywhere, a $4 VPS. Even then it is less than one alias subscription, and it covers passwords and TOTP too.
-- **One identity per site, not just an alias.** Alias, username, password, two-factor secret, notes and custom fields live in one record. Of the products above only Cloaked and Proton Pass bundle this; the alias services leave your passwords to another app.
+- **A full login per site, not just an alias.** Alias, username, password, two-factor secret, notes and custom fields live in one record. Of the products above only Cloaked and Proton Pass bundle this; the alias services leave your passwords to another app.
 - **Your domain, your machine.** If a vendor raises prices, gets acquired or shuts a product down, aliases on a shared domain die with it. Aliases on your own domain keep working, and the vault file is yours to back up.
 - **A private inbox with forwarding you can switch off per alias.** Among the alias services only Cloaked, Fastmail and the paid Forward Email tier keep your mail; the rest forward and forget.
 - **Reply from the mailbox you already use.** Reverse aliases let you answer from Gmail and arrive as the alias. SimpleLogin, addy.io and Relay have this; Cloaked does not.
