@@ -393,6 +393,9 @@ func (r *Runner) runDuePeriodics(ctx context.Context) {
 		}
 		last, err := r.lastRunOf(ctx, p.name)
 		if err != nil {
+			if ctx.Err() != nil {
+				return // shutting down; a cancelled read is not an error
+			}
 			r.log.Error("periodic last run", "task", p.name, "err", err)
 			continue
 		}
@@ -461,6 +464,9 @@ func (r *Runner) runPeriodic(ctx context.Context, p periodic, now time.Time) {
 	// Record the run either way so a failing daily task is not retried
 	// every 30 seconds.
 	if err := r.recordRun(ctx, p.name, p.every, now, false); err != nil {
+		if ctx.Err() != nil {
+			return // shutting down mid-write; the task reruns next boot
+		}
 		r.log.Error("periodic last run", "task", p.name, "err", err)
 	}
 }
