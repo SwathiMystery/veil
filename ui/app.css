@@ -4,10 +4,10 @@
 
 @font-face { font-family: "Bricolage Grotesque"; font-weight: 800; font-style: normal; font-display: swap; src: url("fonts/bricolage-grotesque-800.woff2") format("woff2"); }
 
-:root { --bg: #07090f; --surface: #0f131d; --surface-2: #151b28; --sidebar: #0a0d15; --border: rgba(255,255,255,0.08); --border-strong: rgba(255,255,255,0.14); --text: #f2f4fb; --text-2: #a7afc9; --muted: #7b84a3; --link: #9aa8ff; --grad-1: #7c8cff; --grad-2: #5ee7df; --ok: #6ee7b7; --warn: #f5c56b; --danger: #ff8a8a; --on-warn: #07090f; --shadow: none; --grad: linear-gradient(135deg, var(--grad-1), var(--grad-2)); --ring: 0 0 0 3px rgba(124,140,255,0.22); --display: "Bricolage Grotesque", Inter, system-ui, sans-serif; --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, "JetBrains Mono", Menlo, monospace; color-scheme: dark; }
+:root { --bg: #07090f; --surface: #0f131d; --surface-2: #151b28; --sidebar: #0a0d15; --border: rgba(255,255,255,0.08); --border-strong: rgba(255,255,255,0.14); --text: #f2f4fb; --text-2: #a7afc9; --muted: #7b84a3; --link: #9aa8ff; --grad-1: #7c8cff; --grad-2: #5ee7df; --ok: #6ee7b7; --warn: #f5c56b; --danger: #ff8a8a; --star: #f5c56b; --on-warn: #07090f; --shadow: none; --grad: linear-gradient(135deg, var(--grad-1), var(--grad-2)); --ring: 0 0 0 3px rgba(124,140,255,0.22); --display: "Bricolage Grotesque", Inter, system-ui, sans-serif; --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, "JetBrains Mono", Menlo, monospace; color-scheme: dark; }
 
 @media (prefers-color-scheme: light) {
-  :root { --bg: #f6f7fb; --surface: #ffffff; --surface-2: #eef0f6; --sidebar: #f0f2f8; --border: rgba(11,14,23,0.08); --border-strong: rgba(11,14,23,0.14); --text: #0b0e17; --text-2: #4a5370; --muted: #5f6883; --link: #4c5ae6; --grad-1: #5b6cf2; --grad-2: #2ec4b6; --ok: #0c7556; --warn: #8f5e12; --danger: #c23b3b; --on-warn: #ffffff; --shadow: 0 10px 30px rgba(11,14,23,0.08); color-scheme: light; }
+  :root { --bg: #edf0f7; --surface: #ffffff; --surface-2: #e9ecf4; --sidebar: #e4e8f1; --border: rgba(11,14,23,0.12); --border-strong: rgba(11,14,23,0.22); --text: #0b0e17; --text-2: #3f4866; --muted: #596380; --link: #3f4ddb; --grad-1: #5b6cf2; --grad-2: #2ec4b6; --ok: #0c7556; --warn: #8f5e12; --danger: #c23b3b; --on-warn: #ffffff; --star: #d99a0b; --shadow: 0 8px 24px rgba(11,14,23,0.10); color-scheme: light; }
 }
 
 * { box-sizing: border-box; }
@@ -73,7 +73,7 @@ button.link:hover { text-decoration: underline; }
 .sidebar { width: 232px; flex: none; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 22px; padding: 22px 16px; background: var(--sidebar); border-right: 1px solid var(--border); }
 .logo { display: flex; align-items: center; gap: 10px; padding: 4px 8px; color: var(--text); }
 .logo:hover { text-decoration: none; }
-.logo svg, .mark { width: 28px; height: 28px; flex: none; }
+.logo svg, .mark { width: 28px; height: 28px; flex: none; color: var(--text); }
 /* The see-through ring over the veil is drawn in the ground colour, so it
    follows the theme: sidebar ground in the shell, page ground elsewhere. */
 .mark .ground { stroke: var(--bg); }
@@ -156,7 +156,7 @@ p { margin: 8px 0; }
 .dot.unsynced { background: var(--danger); }
 .dot.pending { background: var(--warn); }
 .star, button.star { width: 28px; min-height: 28px; padding: 0; border: 0; background: none; color: color-mix(in srgb, var(--text) 25%, transparent); }
-.star.on { color: var(--warn); }
+.star.on { color: var(--star); }
 .star.on .ic { fill: currentColor; }
 
 /* Tables */
