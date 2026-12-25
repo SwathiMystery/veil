@@ -22,7 +22,7 @@
     render: function (root, params) {
       var sec = params.section || 'vault';
       if (!sections.some((s) => s[0] === sec)) sec = 'vault';
-      root.appendChild(h('div', { class: 'page-head' }, h('h1', null, 'Settings')));
+      root.appendChild(h('div', { class: 'page-head' }, h('div', null, h('h1', null, 'Settings'), h('div', { class: 'subtitle' }, 'Vault, destinations, domains, delivery and the extension.'))));
       var nav = h('nav', { class: 'subnav' }, sections.map((s) => {
         return h('a', { href: '#/settings/' + s[0], class: s[0] === sec ? 'active' : '' }, s[1]);
       }));
@@ -121,7 +121,7 @@
         pane.appendChild(h('div', { class: 'row between' }, h('h2', null, 'Destinations'),
           B({ class: 'primary', onClick: () => { self.addDestination(); } }, 'Add destination')));
         pane.appendChild(h('p', { class: 'help' }, 'Forwarded mail goes to a verified destination. Replies from a destination are relayed through the alias.'));
-        if (!list.length) { pane.appendChild(V.emptyState('No destinations yet.')); return; }
+        if (!list.length) { pane.appendChild(h('div', { class: 'card' }, V.emptyState('No destinations yet.'))); return; }
         var tbody = h('tbody');
         list.forEach((d) => {
           var state = d.verified_at ? h('span', { class: 'pill ok' }, 'verified') : h('span', { class: 'pill warn' }, 'unverified');
@@ -177,7 +177,7 @@
         V.clear(pane);
         pane.appendChild(h('div', { class: 'row between' }, h('h2', null, 'Domains'),
           B({ class: 'primary', onClick: () => { self.addDomain(); } }, 'Add domain')));
-        if (!list.length) { pane.appendChild(V.emptyState('No domains yet. Add one to start creating aliases.')); return; }
+        if (!list.length) { pane.appendChild(h('div', { class: 'card' }, V.emptyState('No domains yet. Add one to start creating aliases.'))); return; }
         list.forEach((d) => { pane.appendChild(self.domainCard(d)); });
       });
     },
@@ -438,7 +438,7 @@
           B({ class: 'primary', onClick: () => { self.pair(pairBox); } }, 'Pair a browser'), pairBox));
         pane.appendChild(h('div', { class: 'row between' }, h('h2', null, 'Tokens'),
           B({ onClick: () => { self.createToken(); } }, 'Create CLI or SMTP token')));
-        if (!list.length) { pane.appendChild(V.emptyState('No tokens. Pair a browser or create a CLI token.')); return; }
+        if (!list.length) { pane.appendChild(h('div', { class: 'card' }, V.emptyState('No tokens. Pair a browser or create a CLI token.'))); return; }
         var tbody = h('tbody');
         list.forEach((t) => {
           tbody.appendChild(h('tr', null,

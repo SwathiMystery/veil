@@ -1,13 +1,13 @@
 # veil browser extension
 
-Manifest V3, vanilla JavaScript, no build step, under 60 KB in total. Source in
-`extension/`. Chrome and Chromium based browsers in R1; Firefox packaging is R2
+Manifest V3, vanilla JavaScript, no build step, under 120 KB in total (about 84 KB of
+code and icons plus the 23 KB bundled display font, 107 KB together). Source in `extension/`. Chrome and Chromium based browsers in R1; Firefox packaging is R2
 (`shim.js` and `background.scripts`).
 
 ## What it does
 
 - Detects login, signup and one-time-code fields on every page and frame and shows
-  a small "v" button inside the focused field.
+  a small dark "veil" pill with the mark inside the focused field (gradient on hover).
 - Signup: "New identity for <site>" creates an identity on your server (masked email,
   username, password) and fills every field, including confirm-password boxes, in one
   pass.
@@ -19,10 +19,13 @@ Manifest V3, vanilla JavaScript, no build step, under 60 KB in total. Source in
   "Save to <label>?" or "Save as new identity for <site>?". The offer survives the page
   navigation that follows a login (kept for two minutes in session storage, same site
   only).
-- Popup: current site, lock state with an Unlock form, matched identities with Fill,
-  Copy username, Copy email, Copy password, Copy code, latest inbox messages for aliases
-  on a backend with an inbox, "New identity for this site", "Turn off on this site",
-  "Lock vault", and a link to the dashboard.
+- Popup (360 px wide, docs/DESIGN.md look): header with the mark, lock state pill and a
+  settings button; "This site" with the host and match count; one card per matched
+  identity with email, user, masked password, the live TOTP code with its countdown
+  ring, a Copy button on each row and the gradient Fill login; "New identity for
+  <site>"; "Codes that just arrived" (latest inbox messages for aliases on a backend
+  with an inbox, a code found in the subject gets its own Copy button); "Turn off on
+  this site", "Lock vault"; a footer with the paired server and Open veil.
 - Keyboard: Ctrl+Shift+L (Command+Shift+L on Mac) fills, Ctrl+Shift+U (Command+Shift+U)
   creates a new identity for the focused form. Right click in any text field offers the
   same two actions. Change the keys at `chrome://extensions/shortcuts`.
@@ -153,9 +156,10 @@ Autosave bar
       the same site.
 
 Popup
-- [ ] Shows the current site, each match with Fill and the Copy buttons (Copy code only
-      with TOTP, Copy password only with a password), and the latest three inbox
-      messages for aliases on worker or native domains.
+- [ ] Shows the current site, each match with Fill login and a Copy button per row (the
+      code row only with TOTP, the pass row only with a password; the code counts down
+      and refreshes itself), and the latest three inbox messages per alias on worker or
+      native domains under "Codes that just arrived".
 - [ ] "Turn off on this site" removes the inline button immediately on the open tab and
       lists the site on the options page; "Turn on" there restores it.
 - [ ] The global switch on the options page turns the button off everywhere.

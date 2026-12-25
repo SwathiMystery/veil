@@ -435,19 +435,15 @@
     if (Veil.current && Veil.current.destroy) { try { Veil.current.destroy(); } catch (e) { /* ignore */ } }
     Veil.current = view;
     var root = clear(document.getElementById('app'));
-    document.getElementById('topbar').classList.toggle('hidden', !!publicViews[r.name]);
-    document.querySelectorAll('#nav a').forEach((a) => {
-      var n = a.dataset.nav;
-      var active = (n === 'identities' && (r.name === 'identities' || r.name === 'identity' || r.name === 'trash')) ||
-        (n === 'inbox' && (r.name === 'inbox' || r.name === 'requests')) || (n === 'settings' && r.name === 'settings');
-      a.classList.toggle('active', active);
-    });
+    document.getElementById('sidebar').classList.toggle('hidden', !!publicViews[r.name]);
+    var section = r.name === 'identity' ? 'identities' : r.name;
+    document.querySelectorAll('#nav a').forEach((a) => { a.classList.toggle('active', a.dataset.nav === section); });
     window.scrollTo(0, 0);
     try {
       var p = view.render(root, r.params);
       if (p && p.catch) p.catch((e) => { if (!(e instanceof ApiError && (e.status === 401 || e.status === 423))) showError(root, e); });
     } catch (e) { showError(root, e); }
-    if (!publicViews[r.name]) refreshRequestsBadge();
+    if (!publicViews[r.name]) refreshShell();
   }
 
   function showError(root, e) {
@@ -456,11 +452,29 @@
 
   /* ---------- shell state ---------- */
 
+  // renderVaultState draws the sidebar vault card: lock state, when the
+  // idle lock fires (from /v1/vault/status) and the Lock now button.
   function renderVaultState() {
-    var s = Veil.state.session;
-    var pill = document.getElementById('locked-pill');
-    pill.classList.toggle('hidden', !(s && s.locked));
+    var s = Veil.state.session, v = Veil.state.vault || {};
+    var locked = !!(s && s.locked);
+    document.getElementById('vault-dot').className = 'dot ' + (locked ? 'pending' : 'active');
+    document.getElementById('vault-line').classList.toggle('locked', locked);
+    document.getElementById('vault-state').textContent = locked ? 'Vault locked' : 'Vault unlocked';
+    var left = !locked && v.lock_at ? v.lock_at - Date.now() / 1000 : 0;
+    var when = left <= 0 ? '' : 'Locks itself in ' + (left < 3600 ? Math.max(1, Math.round(left / 60)) + ' min' : left < 86400 ? Math.round(left / 3600) + ' h' : Math.round(left / 86400) + ' d') + '. ';
+    document.getElementById('vault-help').textContent = when + 'Mail keeps arriving while locked.';
+    document.getElementById('lock-btn').disabled = locked;
   }
+
+  // refreshShell updates the live numbers in the sidebar: the held badge
+  // and the vault card. Failures are ignored; the shell is decoration.
+  function refreshShell() {
+    refreshRequestsBadge();
+    rawApi('GET', '/v1/vault/status').then((v) => { Veil.state.vault = v; renderVaultState(); }, () => { /* ignore */ });
+  }
+
+  // setCount shows the live identity count next to the Identities nav item.
+  function setCount(n) { document.getElementById('identities-count').textContent = n === undefined || n === null ? '' : String(n); }
 
   function refreshRequestsBadge() {
     rawApi('GET', '/v1/requests').then((list) => {
@@ -513,11 +527,39 @@
     }).catch(() => { Veil.state.setup = { initialized: true }; return null; }).then(() => {
       window.addEventListener('hashchange', render);
       render();
-      setInterval(() => { if (Veil.state.session) refreshRequestsBadge(); }, 60000);
+      setInterval(() => { if (Veil.state.session) refreshShell(); }, 60000);
+    });
+    // "/" focuses the search box of the current screen, like the hint says.
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key !== '/' || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      var t = ev.target, tag = t && t.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+      var s = document.querySelector('#app input[type="search"]');
+      if (s) { ev.preventDefault(); s.focus(); s.select(); }
     });
   }
 
   /* ---------- shared widgets ---------- */
+
+  // icon(name, size) builds one of the stroke icons of the design as an
+  // inline SVG (class ic, currentColor stroke).
+  var ICONS = {
+    copy: 'M9 9h11v11H9zM5 15V5h10', clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
+    star: 'M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z', plus: 'M12 5v14M5 12h14',
+    search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5', warn: 'M12 9v4M12 17h.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', x: 'M6 6l12 12M18 6L6 18'
+  };
+  function icon(name, size) {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg'), path = document.createElementNS(ns, 'path');
+    svg.setAttribute('class', 'ic'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true');
+    if (size) { svg.setAttribute('width', size); svg.setAttribute('height', size); }
+    path.setAttribute('d', ICONS[name] || '');
+    svg.appendChild(path);
+    return svg;
+  }
+
+  // lockup is the mark plus wordmark shown above the setup and unlock cards.
+  function lockup() { return h('div', { class: 'lockup' }, tpl('tpl-mark'), h('span', { class: 'wordmark' }, 'veil')); }
 
   // secretRow renders a masked value with Reveal and Copy buttons.
   function maskedValue(value, extraOps) {
@@ -589,7 +631,7 @@
     toast: toast, copy: copy, download: download, downloadText: downloadText,
     confirm: confirmDialog, modal: modal, promptUnlock: promptUnlock,
     api: api, rawApi: rawApi, apiAll: apiAll, qs: qs, ApiError: ApiError, errorMessage: errorMessage,
-    go: go, render: render, loadSession: loadSession, refreshRequestsBadge: refreshRequestsBadge, renderVaultState: renderVaultState,
+    go: go, render: render, loadSession: loadSession, refreshRequestsBadge: refreshRequestsBadge, refreshShell: refreshShell, renderVaultState: renderVaultState, setCount: setCount, icon: icon, lockup: lockup,
     maskedValue: maskedValue, mask: mask, fieldRow: fieldRow, table: table, emptyState: emptyState, spinner: spinner,
     passwordStrength: passwordStrength, strengthMeter: strengthMeter
   });

@@ -20,7 +20,7 @@ What veil is: one static Go binary a person runs on their laptop or VPS that giv
 - Full inbound pipeline shared by the worker and native backends: per-alias policy (unrestricted, approval, locked), per-contact approve and block, a Requests queue of held mail, forwarding toggle per alias with mail kept in a sealed local inbox when forwarding is off, verified destinations, counters.
 - Reverse aliases: forwarded mail arrives From `ra+<token>@domain` so a reply from the user's own Gmail goes back out DKIM-signed from the alias. The hosted services do not offer this; every open-source alias tool does. In-app reply and compose as the alias also exist. SMTP submission on 587 lets any mail client send as an alias.
 - Vault encrypted at rest under a master password (Argon2id, XChaCha20-Poly1305, random vault key, 43-character recovery key, optional device key for headless servers). Honest boundary: this is server-side encryption at rest on a machine the user owns, not browser end-to-end encryption. The process holds the vault key while unlocked because it must hand plaintext to the extension and must read mail to apply policy. Section 2 states exactly what a stolen database yields.
-- MV3 vanilla-JS browser extension (under 60 KB, no build step) paired to the server with a one-time code: one click "New identity for this site", login autofill, TOTP fill, OTP codes from the alias inbox, autosave prompt, popup with copy buttons.
+- MV3 vanilla-JS browser extension (under 120 KB, no build step) paired to the server with a one-time code: one click "New identity for this site", login autofill, TOTP fill, OTP codes from the alias inbox, autosave prompt, popup with copy buttons.
 - CLI subcommands in the same binary, talking to the running server over HTTP with a token file written by `veil init`.
 - Phone aliases (R2) through the user's own Twilio or Telnyx account: SMS and MMS relay with a prefix, voice bridging with a press-1 screen, voicemail, lock, approve, block. Optional, costs money, VoIP numbers are rejected by many banks; the docs say so.
 
@@ -999,7 +999,7 @@ Numbers are VoIP and are rejected by Facebook, WhatsApp, PayPal, Discord and mos
 
 ## 9. Browser extension (MV3 structure, field detection, messaging, auth)
 
-Files in `extension/`: `manifest.json`, `sw.js` (service worker, owns the token, does every fetch), `content.js` (detection, inline button, fill, autosave bar), `popup.html`, `popup.js`, `popup.css`, `options.html`, `options.js`, `shared/detect.js`, `shared/fill.js`, `shim.js` (3-line `browser`/`chrome` alias), `icons/`. No build step, no framework, total under 60 KB.
+Files in `extension/`: `manifest.json`, `sw.js` (service worker, owns the token, does every fetch), `content.js` (detection, inline button, fill, autosave bar), `popup.html`, `popup.js`, `popup.css`, `options.html`, `options.js`, `shared/detect.js`, `shared/fill.js`, `shim.js` (3-line `browser`/`chrome` alias), `icons/`, `fonts/` (the bundled display font). No build step, no framework, total under 120 KB.
 
 ```json
 {

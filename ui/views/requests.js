@@ -4,17 +4,9 @@
   'use strict';
   var V = window.Veil, h = V.h, B = V.btn;
 
-  V.inboxTabs = (active) => {
-    return h('div', { class: 'tabs' },
-      h('a', { href: '#/inbox', class: active === 'messages' ? 'active' : '' }, 'Messages'),
-      h('a', { href: '#/inbox/requests', class: active === 'requests' ? 'active' : '' }, 'Requests',
-        V.state.requestsCount ? h('span', { class: 'badge' }, String(V.state.requestsCount)) : null));
-  };
-
   V.views.requests = {
     render: function (root) {
-      root.appendChild(h('div', { class: 'page-head' }, h('h1', null, 'Inbox')));
-      root.appendChild(V.inboxTabs('requests'));
+      root.appendChild(h('div', { class: 'page-head' }, h('div', null, h('h1', null, 'Inbox'), V.inboxTabs('requests'))));
       var wrap = h('div', null, V.spinner());
       root.appendChild(wrap);
       root.appendChild(h('p', { class: 'help' }, 'Locked aliases drop unknown senders without a request. Aliases with the approval policy hold mail from new senders here for 7 days.'));
@@ -22,7 +14,7 @@
         V.state.requestsCount = list.length;
         V.refreshRequestsBadge();
         V.clear(wrap);
-        if (!list.length) { wrap.appendChild(V.emptyState('No pending requests.')); return; }
+        if (!list.length) { wrap.appendChild(h('div', { class: 'card' }, V.emptyState('No pending requests. New senders on approval aliases show up here.'))); return; }
         var groups = {};
         var order = [];
         var labels = {};
@@ -33,15 +25,17 @@
           groups[key].push(r);
         });
         order.forEach((key) => {
-          var card = h('div', { class: 'card' }, h('h3', { class: 'mono' }, key, labels[key] ? h('span', { class: 'muted small' }, ' ' + labels[key]) : null));
+          var card = h('div', { class: 'card' }, h('div', { class: 'card-head' },
+            h('div', { class: 'row' }, h('span', { class: 'dot pending' }), h('span', { class: 'mono' }, key), labels[key] ? h('span', { class: 'chip-id' }, labels[key]) : null),
+            h('span', { class: 'pill warn' }, groups[key].length + ' waiting')));
           groups[key].forEach((r) => {
             var c = r.contact;
             card.appendChild(h('div', { class: 'field-row' },
               h('div', null, h('div', { class: 'break' }, c.name ? c.name + ' <' + c.address + '>' : c.address),
                 h('div', { class: 'small muted' }, V.plural(r.held_count, 'held message') + (r.latest_at ? ', latest ' + V.fmtAgo(r.latest_at) : ''))),
-              h('div', { class: 'break' }, r.latest_subject || h('span', { class: 'muted' }, V.state.session && V.state.session.locked ? 'Subject hidden while locked' : '(no subject)')),
+              h('div', { class: 'break value' }, r.latest_subject || h('span', { class: 'muted' }, V.state.session && V.state.session.locked ? 'Subject hidden while locked' : '(no subject)')),
               h('div', { class: 'ops' },
-                B({ class: 'small primary', onClick: () => {
+                B({ class: 'small', onClick: () => {
                   V.api('POST', '/v1/requests/' + c.id + '/approve').then(V.done('Approved and forwarded'), V.fail);
                 } }, 'Approve'),
                 B({ class: 'small danger', onClick: () => {

@@ -3,7 +3,7 @@
 // Verifies: no inline scripts, handlers or style attributes (CSP), every
 // referenced asset exists, no forbidden typography characters, no innerHTML
 // or setAttribute('style') in JS, every screen registers a view, each JS
-// file parses, and the whole UI stays under 150 KB uncompressed.
+// file parses, and the whole UI stays under 224 KB uncompressed.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -76,13 +76,18 @@ for (const code of ['401', '423', '429']) {
   if (!new RegExp('status === ' + code).test(allJs)) fail('api() does not handle ' + code);
 }
 
-// 6. Size gate: everything served must stay under 150 KB uncompressed.
-const served = files.filter((f) => !f.endsWith('check.mjs'));
+// 6. Size gate: everything served (scripts, styles, markup, the favicon and
+//    the bundled fonts) must stay under 224 KB uncompressed. The budget was
+//    150 KB before the 38 KB Bricolage Grotesque woff2 was bundled; the font
+//    is why it grew, plus about 25 KB for the design system of docs/DESIGN.md
+//    (sidebar with inline icons, stat strip, pills, two-column detail).
+const budget = 224 * 1024;
+const served = walk(dir).filter((f) => !/check\.mjs$|embed\.go$/.test(f));
 const total = served.reduce((n, f) => n + statSync(f).size, 0);
-if (total > 150 * 1024) fail(`ui is ${total} bytes, limit is 153600`);
+if (total > budget) fail(`ui is ${total} bytes, limit is ${budget}`);
 
 for (const f of served) console.log(String(statSync(f).size).padStart(7), f.slice(dir.length + 1));
-console.log(String(total).padStart(7), 'total (limit 153600)');
+console.log(String(total).padStart(7), `total (limit ${budget})`);
 if (problems.length) {
   for (const p of problems) console.error('FAIL ' + p);
   process.exit(1);

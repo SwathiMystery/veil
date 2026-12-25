@@ -10,16 +10,20 @@
   const TAG = "v-" + rand(8);
   let enabled = false, fields = [], ui = null, bar = null, lastFill = null, lastField = null;
 
-  const CSS = ":host{all:initial;position:fixed;z-index:2147483647;font:13px/1.3 system-ui,sans-serif;color:#111}" +
+  const CSS = ":host{all:initial;position:fixed;z-index:2147483647;font:13px/1.3 Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#f2f4fb;-webkit-font-smoothing:antialiased}" +
     "button{all:unset;cursor:pointer;box-sizing:border-box}" +
-    ".b{width:22px;height:22px;border-radius:6px;background:#1f2937;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.3)}" +
-    ".b:hover{background:#111827}" +
-    ".m{position:absolute;top:26px;right:0;min-width:220px;max-width:340px;background:#fff;border:1px solid #d1d5db;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:4px;display:none}" +
+    ".b{height:22px;padding:0 8px 0 5px;border-radius:999px;background:#0f131d;border:1px solid rgba(255,255,255,.16);color:#f2f4fb;display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:-.2px;box-shadow:0 1px 3px rgba(0,0,0,.35);white-space:nowrap}" +
+    ".b svg{width:13px;height:13px;flex:none;display:block}" +
+    ".b .r{stroke:#f2f4fb}.b .v{fill:url(#vg)}" +
+    ".b:hover,.b:focus-visible{background:linear-gradient(135deg,#7c8cff,#5ee7df);color:#07090f;border-color:transparent;box-shadow:0 2px 8px rgba(124,140,255,.35)}" +
+    ".b:hover .r,.b:focus-visible .r{stroke:#07090f}.b:hover .v,.b:focus-visible .v{fill:#07090f;opacity:.85}" +
+    ".m{position:absolute;top:27px;right:0;min-width:220px;max-width:340px;background:#0f131d;color:#f2f4fb;border:1px solid rgba(255,255,255,.14);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.45);padding:4px;display:none}" +
     ".m.open{display:block}" +
-    ".i{display:block;width:100%;padding:7px 10px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
-    ".i:hover{background:#f3f4f6}.i.s{color:#6b7280;cursor:default}.i.s:hover{background:none}" +
-    ".bar{background:#1f2937;color:#fff;border-radius:10px;padding:10px 12px;display:flex;gap:8px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:380px}" +
-    ".bar button{padding:5px 10px;border-radius:6px;background:#374151;color:#fff}.bar button.p{background:#059669}.bar button:hover{filter:brightness(1.1)}";
+    ".i{display:block;width:100%;padding:8px 10px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}" +
+    ".i:hover{background:#151b28}.i.s{color:#7b84a3;cursor:default}.i.s:hover{background:none}" +
+    ".bar{background:#0f131d;color:#f2f4fb;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;display:flex;gap:8px;align-items:center;box-shadow:0 12px 32px rgba(0,0,0,.45);max-width:380px}" +
+    ".bar button{padding:6px 10px;border-radius:8px;background:#151b28;border:1px solid rgba(255,255,255,.14);font-size:12px;font-weight:600}" +
+    ".bar button.p{background:linear-gradient(135deg,#7c8cff,#5ee7df);color:#07090f;border-color:transparent}.bar button:hover{filter:brightness(1.08)}";
 
   function rand(n) {
     const a = "abcdefghijklmnopqrstuvwxyz", r = new Uint8Array(n);
@@ -38,6 +42,18 @@
     if (cls) e.className = cls;
     if (txt != null) e.textContent = txt;
     return e;
+  }
+  // The brand mark (docs/DESIGN.md), solid variant: built with createElementNS, no markup strings.
+  function mark() {
+    const NS = "http://www.w3.org/2000/svg";
+    const n = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+    const svg = n("svg", { viewBox: "0 0 120 120", "aria-hidden": "true" }), defs = n("defs", {});
+    const g = n("linearGradient", { id: "vg", x1: "0", y1: "0", x2: "1", y2: "1" });
+    g.append(n("stop", { offset: "0", "stop-color": "#7c8cff" }), n("stop", { offset: "1", "stop-color": "#5ee7df" }));
+    defs.append(g);
+    svg.append(defs, n("circle", { class: "r", cx: "46", cy: "60", r: "33", fill: "none", "stroke-width": "13" }),
+      n("rect", { class: "v", x: "56", y: "12", width: "52", height: "96", rx: "24", transform: "rotate(-12 82 60)" }));
+    return svg;
   }
   function item(label, cls) { return el("button", "i" + (cls ? " " + cls : ""), label); }
   function deepActive() {
@@ -66,14 +82,16 @@
     if (!ui.field.isConnected) return hide();
     const r = ui.field.getBoundingClientRect();
     if (!r.width || !r.height) return hide();
-    ui.host.style.left = (r.right - 26) + "px";
+    const w = ui.btn.offsetWidth || 58;
+    ui.host.style.left = (r.right - w - 4) + "px";
     ui.host.style.top = (r.top + (r.height - 22) / 2) + "px";
   }
   function show(field, kind) {
     if (ui && ui.field === field) { ui.kind = kind; place(); return; }
     hide();
     const host = document.createElement(TAG), root = shadow(host);
-    const btn = el("button", "b", "v"), menu = el("div", "m");
+    const btn = el("button", "b"), menu = el("div", "m");
+    btn.append(mark(), el("span", null, "veil"));
     btn.title = "veil";
     root.append(btn, menu);
     ui = { host, btn, menu, field, kind, hover: false, open: false };

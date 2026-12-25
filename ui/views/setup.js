@@ -107,9 +107,9 @@
         err,
         h('div', { class: 'buttons' }, submit)
       );
-      root.appendChild(h('div', { class: 'narrow' },
-        h('h1', null, 'Set up veil'),
-        h('p', { class: 'help' }, 'Choose the master password that protects your identities. veil never stores it and cannot reset it.'),
+      root.appendChild(h('div', { class: 'auth' }, V.lockup(),
+        h('div', null, h('h1', null, 'Set up your vault'),
+          h('p', { class: 'help' }, 'Choose the master password that protects your identities. veil never stores it and cannot reset it.')),
         h('div', { class: 'card' }, form)));
     },
     showRecovery: function (root, key, instanceId) {

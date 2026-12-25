@@ -14,12 +14,15 @@ import (
 	"embed"
 )
 
-//go:embed manifest.json sw.js content.js shim.js popup.html popup.js popup.css options.html options.js shared icons
+//go:embed manifest.json sw.js content.js shim.js popup.html popup.js popup.css options.html options.js shared icons fonts
 var Files embed.FS
 
-// MaxBytes is the size budget of docs/SPEC.md section 9 ("total under 60 KB"),
-// read strictly as 60000 bytes so the KiB reading passes as well.
-const MaxBytes = 60000
+// MaxBytes is the size budget of docs/SPEC.md section 9 ("total under 120 KB"),
+// read strictly as 120000 bytes so the KiB reading passes as well. It was
+// 60 KB until the docs/DESIGN.md restyle: the four PNG icons, the popup and
+// the 22 KB Bricolage Grotesque woff2 (fonts/, basic Latin subset) are why
+// it grew.
+const MaxBytes = 120000
 
 // Manifest is the part of manifest.json the tests and the server care about.
 type Manifest struct {

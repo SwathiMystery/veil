@@ -40,7 +40,7 @@
     if (!dis.sites.length) ul.append(Object.assign(document.createElement("li"), { textContent: "none", className: "muted" }));
     dis.sites.forEach(site => {
       const li = document.createElement("li"), b = document.createElement("button");
-      b.className = "link"; b.textContent = "turn on"; b.style.marginLeft = "8px";
+      b.className = "lnk"; b.type = "button"; b.textContent = "Turn on";
       b.addEventListener("click", async () => { await send({ type: "toggle-site", site, off: false }); refresh(); });
       li.append(site, b);
       ul.append(li);

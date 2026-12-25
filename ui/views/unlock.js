@@ -48,8 +48,8 @@
         h('div', { class: 'row between' },
           h('a', { href: '#/recover' }, 'Recover with recovery key'),
           btn));
-      root.appendChild(h('div', { class: 'narrow' },
-        h('h1', null, 'Unlock veil'),
+      root.appendChild(h('div', { class: 'auth' }, V.lockup(),
+        h('div', null, h('h1', null, 'Unlock your vault'), h('p', { class: 'help' }, 'Mail kept arriving while it was locked.')),
         h('div', { class: 'card' }, form)));
       setTimeout(() => { pw.focus(); }, 0);
     },
@@ -90,7 +90,7 @@
         V.field('Repeat new master password', pw2),
         err,
         h('div', { class: 'row between' }, h('a', { href: '#/unlock' }, 'Back to unlock'), btn));
-      root.appendChild(h('div', { class: 'narrow' },
+      root.appendChild(h('div', { class: 'auth' }, V.lockup(),
         h('h1', null, 'Recover the vault'),
         h('div', { class: 'card' }, form)));
     }

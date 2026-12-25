@@ -11,6 +11,12 @@ EFF wordlists
   (CC BY 3.0), https://creativecommons.org/licenses/by/3.0/
   Source: https://www.eff.org/dice
 
+Bricolage Grotesque (ui/fonts/bricolage-grotesque-800.woff2, latin subset)
+  Bricolage Grotesque by Mathieu Triay.
+  Licensed under the SIL Open Font License 1.1,
+  https://openfontlicense.org/open-font-license-official-text/
+  Source: https://github.com/ateliertriay/bricolage
+
 Go modules (statically linked into the binary)
   modernc.org/sqlite, modernc.org/libc, modernc.org/mathutil, modernc.org/memory
     BSD 3-Clause License, Copyright (c) The Sqlite-Go Authors / Jan Mercl

@@ -114,30 +114,42 @@ Plenty of products, and most of them are worth the money if you want someone els
 
 Every identity in one table: who it is for, the alias and its health, where mail goes, when something last arrived. Search by label, site or username. A default identity pinned on top for the quick copy.
 
-<p align="center"><img src="docs/assets/identities.jpg" alt="Identities list" width="100%"></p>
+<p align="center"><img src="docs/assets/identities.png" alt="Identities list" width="100%"></p>
 
 ### One identity, everything about it
 
 Alias status, forwarding, policy, destination and counters. Username and password with history. A live TOTP code with its countdown. Notes and custom fields. Tabs for this alias's messages and contacts.
 
-<p align="center"><img src="docs/assets/identity-detail.jpg" alt="Identity detail with alias controls, username, password and TOTP" width="100%"></p>
+<p align="center"><img src="docs/assets/identity-detail.png" alt="Identity detail with alias controls, username, password and TOTP" width="100%"></p>
 
 ### The inbox
 
 Every message that reached any alias, with its sender, the identity it belongs to, the DKIM result and its state. Read the text, open the HTML in a sandbox, download the raw message, forward it now, or reply from the alias.
 
-<p align="center"><img src="docs/assets/inbox.jpg" alt="Inbox with a message open and a reply box sending from the alias" width="100%"></p>
+<p align="center"><img src="docs/assets/inbox.png" alt="Inbox with a message open and a reply box sending from the alias" width="100%"></p>
 
 ### Requests and settings
 
 <table>
 <tr>
-<td width="50%"><img src="docs/assets/requests.jpg" alt="Requests queue with approve and block per sender"></td>
-<td width="50%"><img src="docs/assets/settings-domains.jpg" alt="Domains settings with backend, DNS status and catch-all"></td>
+<td width="50%"><img src="docs/assets/requests.png" alt="Requests queue with approve and block per sender"></td>
+<td width="50%"><img src="docs/assets/settings-domains.png" alt="Domains settings with backend, DNS status and catch-all"></td>
 </tr>
 <tr>
 <td><sub>First-time senders on approval aliases wait here. Approve releases the held mail; Block discards it.</sub></td>
 <td><sub>Domains, destinations, delivery, defaults, extension pairing, import, audit and a built-in doctor.</sub></td>
+</tr>
+</table>
+
+### Light mode and phones
+
+Dark is the default. Light follows your system setting. The same screens work at phone width, so a bookmark on your home screen is the mobile app.
+
+<table>
+<tr>
+<td width="62%"><img src="docs/assets/identities-light.png" alt="Identities screen in light mode"></td>
+<td width="19%"><img src="docs/assets/phone-identities.png" alt="Identities on a phone"></td>
+<td width="19%"><img src="docs/assets/phone-inbox.png" alt="A message open on a phone"></td>
 </tr>
 </table>
 
@@ -288,16 +300,16 @@ Full adversary table: [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md). Report vulne
 
 ## Footprint
 
-Measured 25 Dec 2026 by `scripts/smoke.sh` (macOS 15, arm64, Go 1.26.0, `CGO_ENABLED=0 go build -trimpath -ldflags "-s -w"`):
+Measured 25 Dec 2026 by `scripts/smoke.sh` (macOS 15, arm64, Go 1.26.12, `CGO_ENABLED=0 go build -trimpath -ldflags "-s -w"`):
 
 | Measure | Value | Gate |
 |---|---|---|
-| Stripped static binary, UI embedded | 13.9 MB | under 20 MB |
+| Stripped static binary, UI embedded | 14.0 MB | under 20 MB |
 | Idle RSS after unlock, one domain, identities and mail loaded | 18 MB (17.0 to 18.8 across runs) | under 50 MB |
-| Go source, excluding tests and wordlists | 37,845 lines (plus 23,649 lines of tests) | |
-| JavaScript, web UI and extension, no framework, no build step | 3,438 lines | |
-| `ui/` (index.html, app.js, app.css, 8 views) | 163 KB | checked by `ui/check.mjs` |
-| `extension/` (MV3, icons included) | 58 KB | |
+| Go source, excluding tests and wordlists | 37,868 lines (plus 23,643 lines of tests) | |
+| JavaScript, web UI and extension, no framework, no build step | 3,655 lines | |
+| `ui/` (index.html, app.js, app.css, 8 views, favicon, bundled display font) | 220 KB | under 224 KB, checked by `ui/check.mjs` and `go test ./internal/web/` |
+| `extension/` (MV3, icons and bundled display font included) | 107 KB | under 120 KB, checked by `go test ./extension/` |
 | Direct dependencies | 8 | each justified in [docs/SPEC.md](docs/SPEC.md) section 12 |
 
 Both headline numbers are CI gates: `scripts/smoke.sh` fails above 20 MB of binary or 50 MB of idle RSS, so this table cannot drift without the build going red.
@@ -322,7 +334,7 @@ internal/
   store              SQLite (modernc, pure Go), migrations, query files
   cli                HTTP client for the API plus offline init, backup, restore, doctor
 ui/                  vanilla HTML, CSS, JS; embedded into the binary
-extension/           MV3, vanilla JS, under 60 KB
+extension/           MV3, vanilla JS, under 120 KB
 deploy/              Dockerfile (distroless), compose, systemd, Caddy, Cloudflare worker
 docs/                SPEC.md (the full design), THREAT_MODEL.md, setup guides, API, CLI
 ```

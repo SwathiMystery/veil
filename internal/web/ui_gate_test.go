@@ -12,8 +12,12 @@ import (
 
 // uiBudget is the uncompressed size limit of everything served under /app/
 // plus index.html. ui/check.mjs enforces the same number for developers
-// with node; this test is the gate that runs under go test and in CI.
-const uiBudget = 150 * 1024
+// with node; this test is the gate that runs under go test and in CI. It
+// was 150 KB until the 38 KB Bricolage Grotesque woff2 (ui/fonts) was
+// bundled and the docs/DESIGN.md components (sidebar with inline icons,
+// stat strip, pills, two-column detail) were added; those are why it is
+// 224 KB now.
+const uiBudget = 224 * 1024
 
 // envelopeRoutes are list endpoints that answer {"items":[...],"next_cursor"}.
 // Views must read them through V.apiAll (or unwrap .items by hand); calling
@@ -130,6 +134,11 @@ func TestUISourceHygiene(t *testing.T) {
 		regexp.MustCompile(`new Function\(`),
 	}
 	for name, data := range uiFiles(t) {
+		// Binary assets (the bundled woff2 font) are not source: decoding
+		// them as text yields U+FFFD, which is not a typography slip.
+		if !isTextAsset(name) {
+			continue
+		}
 		text := string(data)
 		for i, line := range strings.Split(text, "\n") {
 			for _, r := range line {
@@ -151,6 +160,16 @@ func TestUISourceHygiene(t *testing.T) {
 			t.Errorf("%s reads a list envelope as an array: %s (use V.apiAll)", name, m)
 		}
 	}
+}
+
+// isTextAsset reports whether an embedded file is source the hygiene rules
+// apply to: markup, scripts, styles and SVG. Fonts and bitmaps are skipped.
+func isTextAsset(name string) bool {
+	switch {
+	case strings.HasSuffix(name, ".html"), strings.HasSuffix(name, ".js"), strings.HasSuffix(name, ".css"), strings.HasSuffix(name, ".svg"):
+		return true
+	}
+	return false
 }
 
 // forbiddenRune matches the SCOPE_R1 style rule: no en or em dash, no

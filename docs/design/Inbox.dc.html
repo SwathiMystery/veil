@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>veil inbox screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+body{margin:0}
+a{color:#9aa8ff}a:hover{color:#c3ccff}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; background: #07090f; color: #f2f4fb; font-family: Inter, system-ui, sans-serif; display: flex">
+
+  <aside style="width: 232px; flex: none; box-sizing: border-box; border-right: 1px solid rgba(255,255,255,0.08); padding: 22px 16px; display: flex; flex-direction: column; gap: 22px; background: #0a0d15">
+    <a href="#home" style="display: flex; align-items: center; gap: 10px; padding: 4px 8px; text-decoration: none; color: #f2f4fb">
+      <svg width="28" height="28" viewBox="0 0 120 120" role="img" aria-label="veil"><defs><linearGradient id="xg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{c1}}"/><stop offset="1" stop-color="{{c2}}"/></linearGradient><clipPath id="xc1"><rect x="56" y="12" width="52" height="96" rx="24" transform="rotate(-12 82 60)"/></clipPath></defs><circle cx="46" cy="60" r="33" fill="none" stroke="#f2f4fb" stroke-width="11"/><rect x="56" y="12" width="52" height="96" rx="24" transform="rotate(-12 82 60)" fill="url(#xg1)"/><circle cx="46" cy="60" r="33" fill="none" stroke="#0a0d15" stroke-width="11" opacity="0.22" clip-path="url(#xc1)"/></svg>
+      <span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -1.2px">veil</span>
+    </a>
+    <nav style="display: flex; flex-direction: column; gap: 2px">
+      <a href="Identities.dc.html" style="display: flex; align-items: center; gap: 10px; font: 500 14px Inter, sans-serif; color: #a7afc9; border-radius: 10px; padding: 10px 12px; text-decoration: none; min-height: 40px; box-sizing: border-box"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Identities<span style="margin-left: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #7b84a3">9</span></a>
+      <a href="#inbox" style="display: flex; align-items: center; gap: 10px; font: 500 14px Inter, sans-serif; color: #f2f4fb; background: #151b28; border-radius: 10px; padding: 10px 12px; text-decoration: none; min-height: 40px; box-sizing: border-box"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l3-7h12l3 7v7H3z"/><path d="M3 12h5l2 3h4l2-3h5"/></svg>Inbox<span style="margin-left: auto; font: 600 11px Inter, sans-serif; color: #07090f; background: #f5c56b; border-radius: 999px; padding: 2px 7px">2</span></a>
+      <a href="#requests" style="display: flex; align-items: center; gap: 10px; font: 500 14px Inter, sans-serif; color: #a7afc9; border-radius: 10px; padding: 10px 12px; text-decoration: none; min-height: 40px; box-sizing: border-box"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Requests</a>
+      <a href="#trash" style="display: flex; align-items: center; gap: 10px; font: 500 14px Inter, sans-serif; color: #a7afc9; border-radius: 10px; padding: 10px 12px; text-decoration: none; min-height: 40px; box-sizing: border-box"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Trash</a>
+      <div style="height: 1px; background: rgba(255,255,255,0.08); margin: 10px 8px"></div>
+      <a href="#settings" style="display: flex; align-items: center; gap: 10px; font: 500 14px Inter, sans-serif; color: #a7afc9; border-radius: 10px; padding: 10px 12px; text-decoration: none; min-height: 40px; box-sizing: border-box"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.5-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.5 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.5 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.5-2-1.5c.07-.4.1-.8.1-1.2z"/></svg>Settings</a>
+    </nav>
+    <div style="margin-top: auto; background: #0f131d; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px; font: 500 13px Inter, sans-serif; color: #6ee7b7"><span style="width: 8px; height: 8px; border-radius: 50%; background: #6ee7b7; display: inline-block"></span>Vault unlocked</div>
+      <button type="button" style="font: 600 13px Inter, sans-serif; color: #f2f4fb; background: #151b28; border: 1px solid rgba(255,255,255,0.10); border-radius: 10px; padding: 9px 12px; min-height: 40px; cursor: pointer">Lock now</button>
+    </div>
+  </aside>
+
+  <main style="flex: 1 1 auto; min-width: 0; padding: 32px 40px; display: flex; flex-direction: column; gap: 18px; overflow: hidden">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <h1 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: 36px; letter-spacing: -1.6px; line-height: 1">Inbox</h1>
+        <div style="display: flex; gap: 4px">
+          <a href="#messages" style="font: 500 14px Inter, sans-serif; color: #f2f4fb; background: #151b28; border-radius: 999px; padding: 8px 14px; text-decoration: none">Messages</a>
+          <a href="#requests" style="font: 500 14px Inter, sans-serif; color: #a7afc9; border-radius: 999px; padding: 8px 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px">Requests <span style="font: 600 11px Inter, sans-serif; color: #07090f; background: #f5c56b; border-radius: 999px; padding: 2px 7px">2</span></a>
+          <a href="#unread" style="font: 500 14px Inter, sans-serif; color: #a7afc9; border-radius: 999px; padding: 8px 14px; text-decoration: none">Unread</a>
+        </div>
+      </div>
+      <button type="button" style="font: 600 15px Inter, sans-serif; color: #07090f; background: linear-gradient(135deg, {{c1}}, {{c2}}); border: 0; border-radius: 12px; padding: 12px 18px; min-height: 44px; cursor: pointer">Compose as alias</button>
+    </div>
+
+    <div style="flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden">
+        <sc-for list="{{msgs}}" as="m" hint-placeholder-count="6">
+          <a href="#open" style="display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: #f2f4fb; background: {{m.bg}}; border: 1px solid {{m.border}}; border-radius: 14px; padding: 12px 14px">
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #7b84a3"><span style="font: 600 11px Inter, sans-serif; color: #c2c8dd; background: rgba(255,255,255,0.06); border-radius: 999px; padding: 2px 8px">{{m.identity}}</span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{m.from}}</span><span style="margin-left: auto; white-space: nowrap">{{m.age}}</span></div>
+            <div style="font-weight: {{m.weight}}; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{m.subject}}</div>
+            <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 13px; color: #a7afc9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1 1 auto">{{m.snippet}}</span><span style="font: 600 11px Inter, sans-serif; color: {{m.pillColor}}; background: {{m.pillBg}}; border: 1px solid {{m.pillBorder}}; border-radius: 999px; padding: 3px 8px; flex: none">{{m.status}}</span></div>
+          </a>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 14px; min-height: 0; overflow: hidden">
+        <div style="background: #0f131d; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px">
+            <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.8px; line-height: 1.15">Re: 2BR on Maple Ave, viewing Saturday?</h2>
+            <div style="display: flex; gap: 6px; flex: none">
+              <button type="button" style="font: 500 13px Inter, sans-serif; color: #f2f4fb; background: #151b28; border: 1px solid rgba(255,255,255,0.10); border-radius: 10px; padding: 8px 12px; min-height: 36px; cursor: pointer">Mark read</button>
+              <button type="button" style="font: 500 13px Inter, sans-serif; color: #f2f4fb; background: #151b28; border: 1px solid rgba(255,255,255,0.10); border-radius: 10px; padding: 8px 12px; min-height: 36px; cursor: pointer">Raw</button>
+              <button type="button" style="font: 500 13px Inter, sans-serif; color: #ff9b9b; background: transparent; border: 1px solid rgba(255,138,138,0.25); border-radius: 10px; padding: 8px 12px; min-height: 36px; cursor: pointer">Delete</button>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 64px minmax(0, 1fr); row-gap: 8px; column-gap: 14px; font-size: 13.5px; align-items: center">
+            <div style="color: #7b84a3">From</div><div>Dana Whitfield <span style="color: #7b84a3">&lt;agent@realty-partners.example&gt;</span></div>
+            <div style="color: #7b84a3">To</div><div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px">utter.decal86@demo.veil.test <span style="font-family: Inter, sans-serif; color: #7b84a3">(Apartment hunting)</span></div>
+            <div style="color: #7b84a3">Checks</div><div style="display: flex; gap: 6px"><span style="font: 600 11px Inter, sans-serif; color: #6ee7b7; background: rgba(110,231,183,0.10); border: 1px solid rgba(110,231,183,0.28); border-radius: 999px; padding: 3px 8px">dkim pass</span><span style="font: 600 11px Inter, sans-serif; color: #6ee7b7; background: rgba(110,231,183,0.10); border: 1px solid rgba(110,231,183,0.28); border-radius: 999px; padding: 3px 8px">dmarc pass</span><span style="font: 600 11px Inter, sans-serif; color: #a7afc9; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10); border-radius: 999px; padding: 3px 8px">stored, not forwarded</span></div>
+          </div>
+          <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 14px; font-size: 15px; line-height: 1.6; color: #e3e7f3">Hi, the unit is still available. Would 11 AM Saturday work for a viewing? Parking is behind the building; ring the bell for 2B when you arrive.</div>
+          <div style="display: flex; align-items: center; gap: 10px; background: rgba(245,197,107,0.06); border: 1px solid rgba(245,197,107,0.22); border-radius: 12px; padding: 10px 14px; font-size: 13px; color: #e3e7f3">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#f5c56b" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+            Forwarding is off for this alias, so this mail stayed here.
+            <label style="margin-left: auto; display: inline-flex; align-items: center; gap: 8px; color: #a7afc9"><input type="checkbox" style="width: 16px; height: 16px; margin: 0; accent-color: #7c8cff">Also approve this sender</label>
+            <button type="button" style="font: 600 13px Inter, sans-serif; color: #f2f4fb; background: #151b28; border: 1px solid rgba(255,255,255,0.10); border-radius: 10px; padding: 8px 12px; min-height: 36px; cursor: pointer">Forward now</button>
+          </div>
+        </div>
+        <div style="background: #0f131d; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 18px 24px; display: flex; flex-direction: column; gap: 12px; flex: 1 1 auto; min-height: 0">
+          <label style="display: flex; flex-direction: column; gap: 8px; font: 500 13px Inter, sans-serif; color: #a7afc9; flex: 1 1 auto">Reply to Dana Whitfield<textarea placeholder="Write your reply" style="font: 15px Inter, sans-serif; color: #f2f4fb; background: #0a0d15; border: 1px solid rgba(255,255,255,0.10); border-radius: 12px; padding: 12px 14px; min-height: 96px; resize: vertical; width: 100%; box-sizing: border-box"></textarea></label>
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span style="font-size: 12.5px; color: #7b84a3">Sent from <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; color: #c2c8dd">utter.decal86@demo.veil.test</span>. Your real address is never revealed.</span>
+            <button type="button" style="margin-left: auto; font: 600 14px Inter, sans-serif; color: #07090f; background: linear-gradient(135deg, {{c1}}, {{c2}}); border: 0; border-radius: 12px; padding: 11px 16px; min-height: 44px; cursor: pointer">Send as alias</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"c1":{"editor":"color","default":"#7c8cff","options":["#7c8cff","#8a7cff","#5ea7ff"]},"c2":{"editor":"color","default":"#5ee7df","options":["#5ee7df","#7cf0b0","#ffd166"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pill = {
+      held: ['#f5c56b', 'rgba(245,197,107,0.10)', 'rgba(245,197,107,0.28)'],
+      forwarded: ['#6ee7b7', 'rgba(110,231,183,0.10)', 'rgba(110,231,183,0.28)'],
+      stored: ['#a7afc9', 'rgba(255,255,255,0.06)', 'rgba(255,255,255,0.10)'],
+    };
+    const data = [
+      ['LinkedIn', 'Outreach Team', 'Scale your pipeline 10x', 'We help companies like yours book 40 meetings a month.', 'just now', 'held', true, false],
+      ['LinkedIn', 'Priya N.', 'Quick question about your background', 'Hi, I came across your profile and would love to chat about a senior role.', '15 min', 'held', true, false],
+      ['Apartment hunting', 'Dana Whitfield', 'Re: 2BR on Maple Ave, viewing Saturday?', 'Hi, the unit is still available. Would 11 AM Saturday work?', '2 h', 'stored', true, true],
+      ['Netflix', 'Netflix', 'Your sign-in code is 731 904', 'Enter this code to finish signing in. It expires in 15 minutes.', '2 h', 'forwarded', false, false],
+      ['Airbnb', 'Airbnb', 'Your reservation is confirmed', 'Check-in Friday 3 PM. Your host has been notified.', '2 d', 'forwarded', false, false],
+      ['GitHub', 'GitHub', 'A new SSH key was added to your account', 'If this was you, no action is needed.', '1 h', 'forwarded', false, false],
+    ];
+    const msgs = data.map(([identity, from, subject, snippet, age, status, unread, open]) => ({
+      identity, from, subject, snippet, age, status,
+      weight: unread ? 600 : 500,
+      pillColor: pill[status][0], pillBg: pill[status][1], pillBorder: pill[status][2],
+      bg: open ? '#151b28' : '#0f131d',
+      border: open ? 'rgba(124,140,255,0.55)' : 'rgba(255,255,255,0.08)',
+    }));
+    return { c1: this.props.c1 ?? '#7c8cff', c2: this.props.c2 ?? '#5ee7df', msgs };
+  }
+}
+</script>
+</body>
+</html>

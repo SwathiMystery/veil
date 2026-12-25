@@ -117,7 +117,8 @@ func TestPlainPunctuation(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, p := range paths {
-		if strings.HasSuffix(p, ".png") {
+		// Binary assets (icons, the bundled font) are not source.
+		if strings.HasSuffix(p, ".png") || strings.HasSuffix(p, ".woff2") {
 			continue
 		}
 		b, _ := Files.ReadFile(p)

@@ -7,7 +7,8 @@ package ui
 
 import "embed"
 
-// Files is the UI tree: index.html, app.js, app.css and views/.
+// Files is the UI tree: index.html, app.js, app.css, views/, the bundled
+// display font under fonts/ and favicon.svg.
 //
-//go:embed index.html app.js app.css views
+//go:embed index.html app.js app.css views fonts favicon.svg
 var Files embed.FS

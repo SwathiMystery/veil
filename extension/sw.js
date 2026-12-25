@@ -245,7 +245,7 @@ async function handleUI(msg) {
       const f = await context(tabId, 0, host), dis = await disabled();
       return { paired: true, server: c.server, public_url: c.public_url, server_name: c.server_name, host, site: f.site, enabled: f.enabled,
         locked: !!f.locked, unpaired: !!f.unpaired, error: f.error, message: f.message, retry: f.retry, disabled_all: dis.all,
-        matches: f.items.map(i => ({ id: i.id, label: i.label, username: i.username || "", email: i.alias ? i.alias.address : "",
+        matches: f.items.map(i => ({ id: i.id, label: i.label, username: i.username || "", email: i.alias ? i.alias.address : "", is_default: !!i.is_default,
           has_totp: !!i.has_totp, has_password: !!i.has_password, inbox: !!(i.alias && i.alias.domain_backend && i.alias.domain_backend !== "cloudflare_rules") })) };
     }
     case "fill": {

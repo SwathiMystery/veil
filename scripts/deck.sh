@@ -10,7 +10,7 @@ for c in "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" google-c
 done
 [ -n "$CHROME" ] || { echo "no Chrome or Chromium found; set CHROME=/path/to/chrome" >&2; exit 1; }
 cd "$REPO/docs/deck"
-for f in identities inbox identity-detail requests new-identity; do cp "../assets/$f.jpg" "./$f.jpg"; done
+for f in identities inbox identity-detail requests; do cp "../assets/$f.png" "./$f.png"; done
 "$CHROME" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=3000 \
   --print-to-pdf="$REPO/docs/veil-overview.pdf" "file://$PWD/deck.html" 2>/dev/null
 "$CHROME" --headless=new --disable-gpu --hide-scrollbars --window-size=1280,720 --virtual-time-budget=2000 \

@@ -3,116 +3,183 @@
 <head>
 <meta charset="utf-8">
 <title>veil overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
+  /* Offline fallback for the display face: the same file the web UI bundles. */
+  @font-face { font-family: "Bricolage Grotesque Local"; font-weight: 800; font-style: normal; src: url("../../ui/fonts/bricolage-grotesque-800.woff2") format("woff2"); }
   @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --bg: #07090f; --surface: #0f131d; --surface-2: #151b28; --sidebar: #0a0d15;
+    --border: rgba(255,255,255,0.08); --border-strong: rgba(255,255,255,0.14);
+    --text: #f2f4fb; --text-2: #a7afc9; --muted: #7b84a3; --dim: #3c4663; --link: #9aa8ff;
+    --grad-1: #7c8cff; --grad-2: #5ee7df; --ok: #6ee7b7; --warn: #f5c56b; --danger: #ff8a8a;
+    --display: "Bricolage Grotesque", "Bricolage Grotesque Local", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --body: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: #0b0f17; }
-  body { font-family: -apple-system, "Inter", "Segoe UI", Helvetica, Arial, sans-serif; color: #e6eaf5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; page-break-after: always; break-after: page; padding: 64px 80px; background: linear-gradient(135deg, #0b0f17 0%, #121a2b 100%); }
+  html, body { margin: 0; padding: 0; background: var(--bg); }
+  body { font-family: var(--body); color: var(--text); -webkit-print-color-adjust: exact; print-color-adjust: exact; -webkit-font-smoothing: antialiased; }
+  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; page-break-after: always; break-after: page; padding: 64px 88px; background: var(--bg); }
   .slide:last-child { page-break-after: auto; }
-  .k { position: absolute; left: 80px; top: 40px; font: 700 12px/1 ui-monospace, Menlo, monospace; letter-spacing: 3px; color: #8e96b8; }
-  .n { position: absolute; right: 80px; bottom: 36px; font: 500 12px/1 ui-monospace, Menlo, monospace; color: #5c6484; }
-  h1 { font-size: 64px; line-height: 1.05; margin: 0 0 18px; letter-spacing: -2px; }
-  h2 { font-size: 40px; line-height: 1.1; margin: 0 0 22px; letter-spacing: -1px; }
-  h3 { font-size: 20px; margin: 0 0 8px; color: #fff; }
-  p, li { font-size: 20px; line-height: 1.45; color: #c7cde3; }
-  p.lead { font-size: 26px; color: #e6eaf5; }
-  .accent { display: inline-block; width: 84px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #5b8cff, #9ab8ff); margin: 6px 0 22px; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-  .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
-  .card { background: #121a2a; border: 1px solid #27324a; border-radius: 14px; padding: 22px 24px; }
-  .card p, .card li { font-size: 17px; line-height: 1.4; }
-  .card h3 { font-size: 19px; }
-  ul { margin: 0; padding-left: 22px; }
-  li { margin: 0 0 8px; }
-  .shot { border-radius: 12px; border: 1px solid #27324a; box-shadow: 0 20px 60px rgba(0,0,0,.45); display: block; }
-  .muted { color: #8e96b8; }
-  .pill { display: inline-block; font: 600 12px/1 ui-monospace, Menlo, monospace; letter-spacing: 1px; padding: 6px 10px; border-radius: 999px; background: #1d2a44; color: #9ab8ff; margin-right: 8px; }
+
+  /* furniture */
+  .k { position: absolute; left: 88px; top: 52px; font: 500 11px/1 var(--mono); letter-spacing: 3px; color: var(--muted); }
+  .n { position: absolute; right: 88px; bottom: 44px; font: 500 11px/1 var(--mono); letter-spacing: 2px; color: var(--dim); }
+  .foot { position: absolute; left: 88px; bottom: 44px; font: 500 11px/1 var(--mono); letter-spacing: 1px; color: var(--dim); }
+  .accent { display: block; width: 44px; height: 3px; border-radius: 2px; background: linear-gradient(135deg, var(--grad-1), var(--grad-2)); margin: 0 0 26px; }
+
+  /* type */
+  h1, h2, h3, .big { font-family: var(--display); font-weight: 800; color: var(--text); margin: 0; }
+  h1 { font-size: 84px; line-height: 0.95; letter-spacing: -4.5px; }
+  h2 { font-size: 44px; line-height: 1.02; letter-spacing: -2px; margin: 22px 0 18px; max-width: 980px; }
+  .dim { color: var(--muted); }
+  h3 { font-size: 20px; letter-spacing: -0.5px; line-height: 1.2; margin: 0 0 10px; }
+  p, li { font-size: 19px; line-height: 1.5; color: var(--text-2); margin: 0 0 12px; }
+  p.lead { font-size: 24px; line-height: 1.4; color: #c2c8dd; letter-spacing: -0.2px; }
+  .muted { color: var(--muted); }
+  b { color: var(--text); font-weight: 600; }
+  ul { margin: 0; padding-left: 0; list-style: none; }
+  li { position: relative; padding-left: 22px; margin: 0 0 14px; }
+  li::before { content: ""; position: absolute; left: 0; top: 11px; width: 8px; height: 8px; border-radius: 50%; background: var(--grad-1); }
+
+  /* layout */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px 24px; }
+  .card p, .card li { font-size: 16.5px; line-height: 1.45; }
+  .card p:last-child { margin-bottom: 0; }
+  .card .tag { font: 500 10px/1 var(--mono); letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin: 0 0 12px; }
+  .shot { border-radius: 14px; border: 1px solid var(--border-strong); display: block; background: var(--surface); }
+  .pill { display: inline-flex; align-items: center; font: 500 11px/1 var(--mono); letter-spacing: 2px; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); color: #c2c8dd; margin-right: 8px; }
+
   table { border-collapse: collapse; width: 100%; }
-  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #27324a; font-size: 15.5px; line-height: 1.3; vertical-align: top; }
-  th { color: #8e96b8; font-weight: 600; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; }
-  td.ok { color: #7ee2a8; } td.no { color: #ff8a8a; }
-  code { font-family: ui-monospace, Menlo, monospace; font-size: 0.92em; color: #dfe6ff; background: #1a2336; padding: 2px 6px; border-radius: 5px; }
-  pre { background: #0f1522; border: 1px solid #27324a; border-radius: 12px; padding: 18px 20px; font: 15px/1.5 ui-monospace, Menlo, monospace; color: #dfe6ff; margin: 0; }
-  .big { font-size: 72px; font-weight: 800; letter-spacing: -3px; color: #fff; line-height: 1; }
-  .stat { text-align: left; }
-  .stat .big { font-size: 56px; }
-  .stat p { margin: 6px 0 0; color: #8e96b8; font-size: 16px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); font-size: 15px; line-height: 1.3; vertical-align: top; color: var(--text-2); }
+  th { font: 500 10px/1 var(--mono); letter-spacing: 2px; text-transform: uppercase; color: var(--muted); padding-bottom: 12px; }
+  td.ok { color: var(--ok); } td.no { color: var(--danger); }
+  tr.veil td { background: rgba(124,140,255,0.06); color: var(--text); }
+  tr.veil td:first-child { border-left: 2px solid var(--grad-1); border-radius: 0; }
+  tr.veil td.ok { color: var(--ok); }
+
+  table.cmp th, table.cmp td { font-size: 14.5px; padding: 8px 10px; line-height: 1.3; }
+  table.cmp th { font-size: 10px; padding-bottom: 10px; }
+  table.cmp col.c1 { width: 13%; } table.cmp col.c2 { width: 25%; } table.cmp col.c3 { width: 12%; } table.cmp col.c4 { width: 10%; }
+  table.cmp col.c5 { width: 10%; } table.cmp col.c6 { width: 9%; } table.cmp col.c7 { width: 11%; } table.cmp col.c8 { width: 10%; }
+  code { font-family: var(--mono); font-size: 0.9em; color: #dfe6ff; background: var(--surface-2); padding: 2px 6px; border-radius: 6px; }
+  pre { background: var(--sidebar); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; font: 500 14.5px/1.55 var(--mono); color: #dfe6ff; margin: 0; }
+  .big { font-size: 64px; letter-spacing: -3px; line-height: 1; }
+  .stat p { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+
+  /* cover */
+  .cover { padding: 72px 88px; display: flex; flex-direction: column; justify-content: space-between; }
+  .glow { position: absolute; border-radius: 50%; pointer-events: none; }
+  .cover .g1 { left: 720px; top: -120px; width: 760px; height: 760px; background: radial-gradient(closest-side, var(--grad-1) 0%, rgba(124,140,255,0) 100%); opacity: 0.22; }
+  .cover .g2 { left: 900px; top: 300px; width: 620px; height: 620px; background: radial-gradient(closest-side, var(--grad-2) 0%, rgba(94,231,223,0) 100%); opacity: 0.16; }
+  .cover .mark { position: absolute; right: 88px; top: 120px; width: 300px; height: 300px; }
+  .brandrow { display: flex; align-items: center; gap: 12px; position: relative; }
+  .word { font-family: var(--display); font-weight: 800; font-size: 30px; letter-spacing: -1.4px; line-height: 1; }
+  .brandrow .meta { font: 500 11px/1 var(--mono); letter-spacing: 3px; color: var(--muted); margin-left: 8px; }
+  .hero { display: flex; flex-direction: column; gap: 22px; position: relative; max-width: 760px; }
+  .hero p { font-size: 21px; line-height: 1.5; color: #c2c8dd; max-width: 640px; margin: 0; }
+  .cover .foot { position: relative; left: auto; bottom: auto; display: flex; align-items: center; gap: 18px; font: 400 14px/1 var(--body); letter-spacing: 0; color: var(--muted); }
+  .cover .foot .mono { font-family: var(--mono); }
+  .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--dim); display: inline-block; }
+
+  /* closing slide */
+  .close .g2 { left: -200px; top: 420px; width: 620px; height: 620px; background: radial-gradient(closest-side, var(--grad-2) 0%, rgba(94,231,223,0) 100%); opacity: 0.12; }
+  .close h1 { font-size: 64px; letter-spacing: -3px; }
 </style>
 </head>
 <body>
 
-<section class="slide">
-  <div class="k">VEIL</div>
-  <div style="margin-top:120px">
-    <h1>One identity per site.<br>None of them yours.</h1>
-    <div class="accent"></div>
-    <p class="lead">Masked email aliases, passwords, two-factor codes and a private inbox for every signup, in one 14 MB binary you run yourself.</p>
-    <p class="muted" style="margin-top:40px">Open source. MIT. No subscription, no account, no telemetry.</p>
+<section class="slide cover">
+  <div class="glow g1" aria-hidden="true"></div>
+  <div class="glow g2" aria-hidden="true"></div>
+  <svg class="mark" viewBox="0 0 120 120" role="img" aria-label="veil mark">
+    <defs><linearGradient id="sg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c8cff"/><stop offset="1" stop-color="#5ee7df"/></linearGradient><clipPath id="sc1"><rect x="56" y="12" width="52" height="96" rx="24" transform="rotate(-12 82 60)"/></clipPath></defs>
+    <circle cx="46" cy="60" r="33" fill="none" stroke="#f2f4fb" stroke-width="10"/>
+    <rect x="56" y="12" width="52" height="96" rx="24" transform="rotate(-12 82 60)" fill="url(#sg1)"/>
+    <circle cx="46" cy="60" r="33" fill="none" stroke="#07090f" stroke-width="10" opacity="0.22" clip-path="url(#sc1)"/>
+  </svg>
+  <div class="brandrow">
+    <span class="word">veil</span>
+    <span class="meta">OVERVIEW, DECEMBER 2026</span>
   </div>
-  <div class="n">github.com/SwathiMystery/veil</div>
+  <div class="hero">
+    <h1>One identity per site.<br><span class="dim">None of them yours.</span></h1>
+    <p>Masked email aliases, passwords, two-factor codes and a private inbox for every signup, in one 14 MB binary you run yourself.</p>
+  </div>
+  <div class="foot">
+    <span class="mono">github.com/SwathiMystery/veil</span>
+    <span class="dot"></span>
+    <span>Open source, MIT</span>
+    <span class="dot"></span>
+    <span>No subscription, no account, no telemetry</span>
+  </div>
 </section>
 
 <section class="slide">
   <div class="k">THE PROBLEM</div>
-  <h2>Every signup gets the same email and the same phone number</h2>
-  <div class="accent"></div>
+  <h2>Every signup gets the same email <span class="dim">and the same phone number</span></h2>
+  <span class="accent"></span>
   <div class="cols">
     <div>
       <p class="lead">Then the list is sold, breached or spammed.</p>
       <p>You cannot tell which signup leaked it. You cannot turn off just that one. The address is in a thousand databases and the only reset button is a new address and a year of updating accounts.</p>
     </div>
     <div class="card">
+      <div class="tag">The fix</div>
       <h3>The fix is old and simple</h3>
       <p>A different identity for every site: its own email, its own username, its own password, its own two-factor secret. When one leaks you know who did it, and you switch that one off.</p>
       <p class="muted">Hosted services sell this well, for a monthly fee, with your identities on their servers. veil gives you the software half of that idea on your own machine.</p>
     </div>
   </div>
-  <div class="n">2</div>
+  <div class="n">02</div>
 </section>
 
 <section class="slide">
   <div class="k">WHAT YOU GET</div>
-  <h2>Everything about a signup lives in one identity</h2>
-  <div class="accent"></div>
+  <h2>Everything about a signup <span class="dim">lives in one identity</span></h2>
+  <span class="accent"></span>
   <div class="cols3">
-    <div class="card"><h3>Masked email on your domain</h3><p>void.herbs45@yourdomain.com forwards to your real inbox. Turn it off, hold new senders for approval, or lock it, per alias.</p></div>
-    <div class="card"><h3>A private inbox</h3><p>Every forwarded mail is also kept, encrypted. Read it, grab the one-time code, or stop forwarding and still see what arrives.</p></div>
-    <div class="card"><h3>Reply as the alias</h3><p>Reply from Gmail to the reverse alias and the answer goes out signed from the alias, never from you. Or reply in the app.</p></div>
-    <div class="card"><h3>Passwords and two-factor codes</h3><p>Generated passwords with history, TOTP with a live countdown, notes and typed custom fields.</p></div>
-    <div class="card"><h3>Sender approval and blocking</h3><p>A Requests queue for first-time senders. Approve once, block forever. The aliases that matter stay quiet.</p></div>
-    <div class="card"><h3>Extension and CLI</h3><p>One click on a signup page creates and fills the identity. Logins fill username, password and the code. The CLI does all of it from a terminal.</p></div>
+    <div class="card"><div class="tag">Alias</div><h3>Masked email on your domain</h3><p>void.herbs45@yourdomain.com forwards to your real inbox. Turn it off, hold new senders for approval, or lock it, per alias.</p></div>
+    <div class="card"><div class="tag">Inbox</div><h3>A private inbox</h3><p>Every forwarded mail is also kept, encrypted. Read it, grab the one-time code, or stop forwarding and still see what arrives.</p></div>
+    <div class="card"><div class="tag">Reply</div><h3>Reply as the alias</h3><p>Reply from Gmail to the reverse alias and the answer goes out signed from the alias, never from you. Or reply in the app.</p></div>
+    <div class="card"><div class="tag">Vault</div><h3>Passwords and two-factor codes</h3><p>Generated passwords with history, TOTP with a live countdown, notes and typed custom fields.</p></div>
+    <div class="card"><div class="tag">Policy</div><h3>Sender approval and blocking</h3><p>A Requests queue for first-time senders. Approve once, block forever. The aliases that matter stay quiet.</p></div>
+    <div class="card"><div class="tag">Tools</div><h3>Extension and CLI</h3><p>One click on a signup page creates and fills the identity. Logins fill username, password and the code. The CLI does all of it from a terminal.</p></div>
   </div>
-  <div class="n">3</div>
+  <div class="n">03</div>
 </section>
 
-<section class="slide" style="padding:48px 80px">
+<section class="slide" style="padding:48px 88px">
   <div class="k">TOUR</div>
-  <h2 style="font-size:32px">Every identity in one table</h2>
-  <img class="shot" src="identities.jpg" width="1120" alt="Identities list">
-  <div class="n">4</div>
+  <h2 style="font-size:32px;margin:30px 0 16px">Every identity in one table</h2>
+  <img class="shot" src="identities.png" width="1024" alt="Identities list">
+  <div class="n">04</div>
 </section>
 
-<section class="slide" style="padding:48px 80px">
+<section class="slide" style="padding:48px 88px">
   <div class="k">TOUR</div>
-  <h2 style="font-size:32px">The inbox: read, forward now, reply as the alias</h2>
-  <img class="shot" src="inbox.jpg" width="1120" alt="Inbox">
-  <div class="n">5</div>
+  <h2 style="font-size:32px;margin:30px 0 16px">The inbox: read, forward now, reply as the alias</h2>
+  <img class="shot" src="inbox.png" width="1024" alt="Inbox">
+  <div class="n">05</div>
 </section>
 
-<section class="slide" style="padding:48px 80px">
+<section class="slide" style="padding:48px 88px">
   <div class="k">TOUR</div>
-  <div class="cols" style="gap:28px">
-    <div><h2 style="font-size:26px">One identity, everything about it</h2><img class="shot" src="identity-detail.jpg" width="546" alt="Identity detail"></div>
-    <div><h2 style="font-size:26px">First-time senders wait for a decision</h2><img class="shot" src="requests.jpg" width="546" alt="Requests"></div>
+  <div class="cols" style="gap:28px;margin-top:30px">
+    <div><h2 style="font-size:26px;margin:0 0 14px">One identity, everything about it</h2><img class="shot" src="identity-detail.png" width="538" alt="Identity detail"></div>
+    <div><h2 style="font-size:26px;margin:0 0 14px">First-time senders wait for a decision</h2><img class="shot" src="requests.png" width="538" alt="Requests"></div>
   </div>
-  <div class="n">6</div>
+  <div class="n">06</div>
 </section>
 
 <section class="slide">
   <div class="k">HOW IT WORKS</div>
-  <h2>Pick how mail reaches veil, per domain</h2>
-  <div class="accent"></div>
+  <h2>Pick how mail reaches veil, <span class="dim">per domain</span></h2>
+  <span class="accent"></span>
   <table>
     <tr><th>Mode</th><th>You need</th><th>You get</th><th>Setup</th></tr>
     <tr><td><b>Cloudflare rules</b></td><td>A domain on Cloudflare and an API token</td><td>Aliases forwarded by Cloudflare. Runs on a laptop behind NAT: no public URL, no port 25.</td><td>10 minutes</td></tr>
@@ -120,13 +187,13 @@
     <tr><td><b>Your own mail server</b></td><td>A public IP with port 25 and MX, SPF, DKIM, DMARC records</td><td>Everything, with nobody else in the path.</td><td>An afternoon</td></tr>
   </table>
   <p class="muted" style="margin-top:26px">One process, one SQLite file. The web UI, the API, the SMTP listener and the background jobs all live in the same binary. Idle memory is about 18 MB.</p>
-  <div class="n">7</div>
+  <div class="n">07</div>
 </section>
 
 <section class="slide">
   <div class="k">SECURITY</div>
-  <h2>Encrypted at rest, honest about the limits</h2>
-  <div class="accent"></div>
+  <h2>Encrypted at rest, <span class="dim">honest about the limits</span></h2>
+  <span class="accent"></span>
   <div class="cols">
     <div>
       <ul>
@@ -137,20 +204,22 @@
       </ul>
     </div>
     <div class="card">
+      <div class="tag">Boundary</div>
       <h3>What it is not</h3>
       <p>Not zero knowledge. The server holds the key in memory while unlocked, because it has to hand plaintext to the extension and read mail to apply policy. Every hosted alias inbox has the same boundary.</p>
       <p>A stolen copy of the database alone gives routing metadata: which aliases exist and where they forward. Not passwords, not mail.</p>
       <p class="muted">The full adversary table is in docs/THREAT_MODEL.md.</p>
     </div>
   </div>
-  <div class="n">8</div>
+  <div class="n">08</div>
 </section>
 
-<section class="slide" style="padding:48px 80px">
+<section class="slide" style="padding:48px 88px">
   <div class="k">WHO ALREADY DOES THIS WELL</div>
-  <h2 style="font-size:34px">Good products, all of them rented</h2>
-  <p class="muted" style="margin:-8px 0 14px;font-size:14px">US prices from each vendor's own page, 25 Dec 2026. Yearly billing where offered.</p>
-  <table>
+  <h2 style="font-size:34px;margin:30px 0 6px">Good products, <span class="dim">all of them rented</span></h2>
+  <p class="muted" style="margin:0 0 10px;font-size:13px">US prices from each vendor's own page, 25 Dec 2026. Yearly billing where offered.</p>
+  <table class="cmp">
+    <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"><col class="c7"><col class="c8"></colgroup>
     <tr><th>Product</th><th>Price</th><th>Aliases</th><th>Inbox</th><th>Passwords + TOTP</th><th>Phone</th><th>Open source</th><th>Your domain</th></tr>
     <tr><td><b>Cloaked</b></td><td>$9.99 a month yearly, $14.99 monthly</td><td class="ok">email + phone</td><td class="ok">yes</td><td class="ok">yes</td><td class="ok">yes</td><td class="no">no</td><td class="no">no</td></tr>
     <tr><td><b>SimpleLogin</b></td><td>$36 a year, 10 free</td><td class="ok">email</td><td class="no">forwards only</td><td class="no">no</td><td class="no">no</td><td class="ok">yes</td><td class="ok">yes</td></tr>
@@ -159,21 +228,22 @@
     <tr><td><b>Proton Pass</b></td><td>$35.88 a year, 10 free</td><td class="ok">email</td><td class="no">forwards only</td><td class="ok">yes</td><td class="no">no</td><td class="ok">clients</td><td class="ok">yes</td></tr>
     <tr><td><b>Fastmail</b></td><td>about $60 a year</td><td class="ok">email</td><td class="ok">full mailbox</td><td class="no">no</td><td class="no">no</td><td class="no">no</td><td class="ok">yes</td></tr>
     <tr><td><b>IronVest, MySudo</b></td><td>$40 to $180 a year</td><td class="ok">email + phone</td><td class="ok">yes</td><td class="ok">IronVest</td><td class="ok">yes</td><td class="no">no</td><td class="no">no</td></tr>
-    <tr style="background:#152138"><td><b>veil</b></td><td><b>$0</b>, MIT. A domain, and a $4 VPS if you want it online</td><td class="ok">email (phone next)</td><td class="ok">yes, per alias</td><td class="ok">yes</td><td class="muted">R2, your Twilio</td><td class="ok">yes</td><td class="ok">yes</td></tr>
+    <tr class="veil"><td><b>veil</b></td><td><b>$0</b>, MIT. A domain, and a $4 VPS if you want it online</td><td class="ok">email (phone next)</td><td class="ok">yes, per alias</td><td class="ok">yes</td><td class="muted">R2, your Twilio</td><td class="ok">yes</td><td class="ok">yes</td></tr>
   </table>
-  <div class="cols" style="margin-top:16px;gap:28px">
-    <p style="font-size:15px;margin:0"><b>What veil adds:</b> one identity per site rather than a bare alias, a vault file you own, forwarding you can switch off per alias, reverse aliases to reply from Gmail, sender approval, an API and a CLI.</p>
-    <p style="font-size:15px;margin:0" class="muted"><b>What they keep:</b> real phone numbers today, data broker removal and insurance (Cloaked), shared domains with reputation and zero setup, and someone else carrying the pager.</p>
+  <div class="cols" style="margin-top:14px;gap:28px;padding-right:60px">
+    <p style="font-size:13.5px;margin:0"><b>What veil adds:</b> one identity per site rather than a bare alias, a vault file you own, forwarding you can switch off per alias, reverse aliases to reply from Gmail, sender approval, an API and a CLI.</p>
+    <p style="font-size:13.5px;margin:0" class="muted"><b>What they keep:</b> real phone numbers today, data broker removal and insurance (Cloaked), shared domains with reputation and zero setup, and someone else carrying the pager.</p>
   </div>
-  <div class="n">9</div>
+  <div class="n">09</div>
 </section>
 
 <section class="slide">
   <div class="k">HOW TO USE IT</div>
-  <h2>For people, and for developers</h2>
-  <div class="accent"></div>
+  <h2>For people, <span class="dim">and for developers</span></h2>
+  <span class="accent"></span>
   <div class="cols">
     <div class="card">
+      <div class="tag">Terminal</div>
       <h3>On a laptop, in ten minutes</h3>
       <pre>make build
 veil init --data ~/.veil
@@ -182,9 +252,10 @@ veil secret set cf_api_token
 veil dest add email you@gmail.com
 veil domain add example.com --backend cloudflare_rules
 veil identity new shop.example --label "Some shop"</pre>
-      <p class="muted" style="margin-top:12px">Then load the extension unpacked, pair it with a one-time code, and sign up for things.</p>
+      <p class="muted" style="margin:12px 0 0">Then load the extension unpacked, pair it with a one-time code, and sign up for things.</p>
     </div>
     <div class="card">
+      <div class="tag">API</div>
       <h3>From code</h3>
       <pre>curl -H "Authorization: Bearer $TOKEN" \
   -d '{"host": "shop.example",
@@ -192,27 +263,29 @@ veil identity new shop.example --label "Some shop"</pre>
   http://127.0.0.1:8787/v1/identities
 
 veil --json identity ls | jq '.items[].alias.address'</pre>
-      <p class="muted" style="margin-top:12px">Every screen is an API call. Scoped tokens, plain JSON, documented in docs/API.md. New mail backends implement one Go interface.</p>
+      <p class="muted" style="margin:12px 0 0">Every screen is an API call. Scoped tokens, plain JSON, documented in docs/API.md. New mail backends implement one Go interface.</p>
     </div>
   </div>
   <div class="n">10</div>
 </section>
 
-<section class="slide">
+<section class="slide close">
+  <div class="glow g2" aria-hidden="true"></div>
   <div class="k">GET IT</div>
-  <div style="margin-top:60px">
-    <h1 style="font-size:52px">Try it in sixty seconds</h1>
-    <div class="accent"></div>
-    <pre style="font-size:20px">git clone https://github.com/SwathiMystery/veil &amp;&amp; cd veil
+  <div style="margin-top:48px;position:relative">
+    <h1>Try it in sixty seconds</h1>
+    <span class="accent" style="margin:26px 0 26px"></span>
+    <pre style="font-size:19px;max-width:760px">git clone https://github.com/SwathiMystery/veil &amp;&amp; cd veil
 scripts/demo.sh</pre>
-    <p style="margin-top:22px">A seeded instance at http://127.0.0.1:8787 with eight identities, a full inbox and two senders waiting for approval. No domain, no account, no network needed.</p>
-    <div class="cols3" style="margin-top:36px">
+    <p style="margin-top:22px;max-width:820px">A seeded instance at http://127.0.0.1:8787 with eight identities, a full inbox and two senders waiting for approval. No domain, no account, no network needed.</p>
+    <div class="cols3" style="margin-top:40px;gap:28px">
       <div class="stat"><div class="big">14 MB</div><p>one static binary, UI included</p></div>
       <div class="stat"><div class="big">18 MB</div><p>idle memory with the vault open</p></div>
       <div class="stat"><div class="big">$0</div><p>MIT licensed, forever</p></div>
     </div>
   </div>
-  <div class="n">github.com/SwathiMystery/veil</div>
+  <div class="foot">github.com/SwathiMystery/veil</div>
+  <div class="n">11</div>
 </section>
 
 </body>

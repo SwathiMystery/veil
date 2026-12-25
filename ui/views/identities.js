@@ -1,10 +1,11 @@
-/* Identities list: search as you type, chips, default identity card, table
-   with multi-select, New identity dialog. */
+/* Identities list: stat strip, search as you type ("/" focuses it), filter
+   pills, table with multi-select and per-row copy buttons, New identity. */
 (() => {
   'use strict';
   var V = window.Veil, h = V.h, B = V.btn;
 
-  var state = { q: '', favorites: false, hasAlias: false, selected: {} };
+  var state = { q: '', filter: 'all', selected: {} };
+  var FILTERS = [['all', 'All'], ['favorites', 'Favorites'], ['alias', 'Has alias'], ['totp', 'Has 2FA'], ['approval', 'Approval policy']];
 
   // aliasDot classifies an alias for the status dot: active, disabled or
   // unsynced (red: a backend error or never synced).
@@ -26,13 +27,19 @@
       return Promise.all([
         V.apiAll('/v1/identities'),
         V.apiAll('/v1/aliases').catch(() => []),
-        V.api('GET', '/v1/destinations').catch(() => [])
+        V.api('GET', '/v1/destinations').catch(() => []),
+        V.rawApi('GET', '/v1/requests').catch(() => null)
       ]).then((res) => {
+        // The "Waiting for you" tile reads V.state.requestsCount, which the
+        // sidebar badge fills in only after the screen has drawn; load it
+        // here too so a fresh page does not show 0 next to a badge of 2.
+        if (Array.isArray(res[3])) V.state.requestsCount = res[3].length;
         self.items = res[0];
         self.aliases = {};
         (res[1] || []).forEach((a) => { self.aliases[a.id] = a; });
         self.dests = {};
         (res[2] || []).forEach((d) => { self.dests[d.id] = d; });
+        V.setCount(self.items.length);
         self.draw(root);
       });
     },
@@ -40,49 +47,66 @@
     draw: function (root) {
       var self = this;
       V.clear(root);
-      var search = h('input', { type: 'search', placeholder: 'Search label, site or username', value: state.q, onInput: () => {
+      root.appendChild(h('div', { class: 'page-head' },
+        h('div', null, h('h1', null, 'Identities'), h('div', { class: 'subtitle' }, 'One per site. Each with its own alias, login and codes.')),
+        h('div', { class: 'actions' },
+          h('a', { href: '#/settings/import', class: 'btn' }, 'Import CSV'),
+          B({ class: 'primary', onClick: () => { self.newDialog(); } }, V.icon('plus'), 'New identity'))));
+      root.appendChild(this.stats());
+      var search = h('input', { type: 'search', placeholder: 'Search label, site or username', value: state.q, 'aria-label': 'Search identities', onInput: () => {
         state.q = search.value; self.drawTable();
       } });
-      var favChip = B({ class: 'chip' + (state.favorites ? ' on' : ''), onClick: () => {
-        state.favorites = !state.favorites; favChip.classList.toggle('on', state.favorites); self.drawTable();
-      } }, 'Favorites');
-      var aliasChip = B({ class: 'chip' + (state.hasAlias ? ' on' : ''), onClick: () => {
-        state.hasAlias = !state.hasAlias; aliasChip.classList.toggle('on', state.hasAlias); self.drawTable();
-      } }, 'Has alias');
-      var trashChip = h('a', { href: '#/trash', class: 'btn chip' }, 'Trash');
-      var newBtn = B({ class: 'primary', onClick: () => { self.newDialog(); } }, 'New identity');
-
-      root.appendChild(h('div', { class: 'page-head' }, h('h1', null, 'Identities'), newBtn));
-      var def = this.items.filter((i) => i.is_default)[0];
-      if (def) root.appendChild(this.defaultCard(def));
-      root.appendChild(h('div', { class: 'toolbar' }, search, favChip, aliasChip, trashChip));
+      var pills = h('div', { class: 'pills' }, FILTERS.map((f) => {
+        return B({ class: 'chip' + (state.filter === f[0] ? ' on' : ''), dataset: { filter: f[0] }, onClick: () => {
+          state.filter = f[0];
+          pills.querySelectorAll('.chip').forEach((c) => { c.classList.toggle('on', c.dataset.filter === f[0]); });
+          self.drawTable();
+        } }, f[1]);
+      }));
+      root.appendChild(h('div', { class: 'toolbar' }, h('label', { class: 'search' }, V.icon('search'), search, h('span', { class: 'kbd', 'aria-hidden': 'true' }, '/')), pills));
       this.bulk = h('div', { class: 'toolbar hidden' },
         h('span', { class: 'muted small', id: 'bulk-count' }),
         B({ class: 'small danger', onClick: () => { self.bulkDelete(); } }, 'Delete'),
         B({ class: 'small', onClick: () => { self.bulkDisable(); } }, 'Disable alias'));
       root.appendChild(this.bulk);
-      this.tableWrap = h('div', { class: 'table-wrap' });
+      this.tableWrap = h('div');
       root.appendChild(this.tableWrap);
       this.drawTable();
     },
 
-    defaultCard: function (it) {
-      var alias = it.alias ? this.aliases[it.alias.id] : null;
-      return h('div', { class: 'card highlight' },
-        h('div', { class: 'row between' },
-          h('div', null, h('span', { class: 'pill' }, 'Default identity'), ' ', h('a', { href: '#/identities/' + it.id }, h('b', null, it.label || '(no label)'))),
-          h('a', { href: '#/identities/' + it.id, class: 'small' }, 'Open')),
-        h('div', { class: 'row small' },
-          h('span', null, h('span', { class: 'label' }, 'Alias: '), it.alias ? [aliasDot(it.alias, alias), h('span', { class: 'mono' }, it.alias.address)] : h('span', { class: 'muted' }, 'none')),
-          h('span', null, h('span', { class: 'label' }, 'Phone: '), it.phone ? it.phone.e164 : h('span', { class: 'muted' }, 'none')),
-          it.username ? h('span', null, h('span', { class: 'label' }, 'Username: '), it.username) : null));
+    // stats draws the four tiles from what the screen already loaded; no
+    // extra requests. "Waiting for you" is the held badge count.
+    stats: function () {
+      var self = this, items = this.items;
+      var day = new Date(); day.setHours(0, 0, 0, 0);
+      var since = day.getTime() / 1000;
+      var full = Object.keys(this.aliases).map((k) => self.aliases[k]);
+      var active = full.filter((a) => a.status === 'active').length;
+      var today = full.filter((a) => a.last_inbound_at >= since).length;
+      var held = full.reduce((n, a) => n + ((a.counters && a.counters.held) || 0), 0);
+      var totp = items.filter((i) => i.has_totp).length;
+      var domains = {};
+      full.forEach((a) => { var d = (a.address || '').split('@')[1]; if (d) domains[d] = (domains[d] || 0) + 1; });
+      var top = Object.keys(domains).sort((a, b) => domains[b] - domains[a])[0];
+      var waiting = V.state.requestsCount || 0;
+      function tile(label, num, sub, cls) {
+        return h('div', { class: 'stat' }, h('div', { class: 'card-label' }, label), h('div', { class: 'stat-num' + (cls ? ' ' + cls : '') }, num), h('div', { class: 'stat-sub' }, sub));
+      }
+      return h('div', { class: 'stats' },
+        tile('Identities', String(items.length), totp + ' with 2FA'),
+        tile('Aliases', [String(active), ' ', h('small', null, 'active')], top ? 'on ' + top : 'no aliases yet'),
+        tile('Mail today', String(today), today === 1 ? 'alias with new mail' : 'aliases with new mail'),
+        tile('Waiting for you', String(waiting), waiting ? (held ? held + ' held, new senders asking' : 'new senders asking') : 'no senders waiting', waiting ? 'warn' : ''));
     },
 
     filtered: function () {
-      var q = state.q.trim().toLowerCase();
+      var self = this, q = state.q.trim().toLowerCase(), f = state.filter;
       return this.items.filter((i) => {
-        if (state.favorites && !i.favorite) return false;
-        if (state.hasAlias && !i.alias) return false;
+        var a = i.alias ? self.aliases[i.alias.id] : null;
+        if (f === 'favorites' && !i.favorite) return false;
+        if (f === 'alias' && !i.alias) return false;
+        if (f === 'totp' && !i.has_totp) return false;
+        if (f === 'approval' && !(a && a.policy === 'approval')) return false;
         if (!q) return true;
         var hay = [i.label, i.username].concat(i.sites || []).concat(i.alias ? [i.alias.address] : []).join(' ').toLowerCase();
         return hay.indexOf(q) >= 0;
@@ -94,11 +118,11 @@
       var rows = this.filtered();
       V.clear(this.tableWrap);
       if (!rows.length) {
-        this.tableWrap.appendChild(V.emptyState(this.items.length ? 'No identities match.' : 'No identities yet. Create one with New identity.'));
+        this.tableWrap.appendChild(h('div', { class: 'card' }, V.emptyState(this.items.length ? 'No identities match.' : 'No identities yet. Create one with New identity.')));
         this.updateBulk();
         return;
       }
-      var all = h('input', { type: 'checkbox', onChange: () => {
+      var all = h('input', { type: 'checkbox', 'aria-label': 'Select all', onChange: () => {
         rows.forEach((r) => { if (all.checked) state.selected[r.id] = true; else delete state.selected[r.id]; });
         self.drawTable();
       } });
@@ -106,26 +130,34 @@
       rows.forEach((it) => {
         var alias = it.alias ? self.aliases[it.alias.id] : null;
         var dest = alias && alias.destination_id ? self.dests[alias.destination_id] : null;
-        var cb = h('input', { type: 'checkbox', checked: !!state.selected[it.id], onChange: () => {
+        var heldN = alias && alias.counters ? alias.counters.held || 0 : 0;
+        var cb = h('input', { type: 'checkbox', 'aria-label': 'Select', checked: !!state.selected[it.id], onChange: () => {
           if (cb.checked) state.selected[it.id] = true; else delete state.selected[it.id];
           self.updateBulk();
         } });
-        var star = B({ class: 'star' + (it.favorite ? ' on' : ''), title: it.favorite ? 'Remove from favorites' : 'Add to favorites', onClick: () => {
+        var star = B({ class: 'star' + (it.favorite ? ' on' : ''), 'aria-label': it.favorite ? 'Remove from favorites' : 'Add to favorites', title: 'Favorite', onClick: () => {
           V.api('PATCH', '/v1/identities/' + it.id, { favorite: !it.favorite }).then((full) => {
             it.favorite = full.favorite; self.drawTable();
           }, V.fail);
-        } }, '*');
-        tbody.appendChild(h('tr', null,
+        } }, V.icon('star', 14));
+        var ops = h('td', { class: 'actions' });
+        if (it.alias) ops.appendChild(B({ class: 'icon-btn', 'aria-label': 'Copy alias', title: 'Copy alias', onClick: () => { V.copy(it.alias.address, 'Alias'); } }, V.icon('copy', 15)));
+        if (it.has_totp) ops.appendChild(B({ class: 'icon-btn', 'aria-label': 'Copy code', title: 'Copy code', onClick: () => {
+          V.api('GET', '/v1/identities/' + it.id + '/totp').then((r) => { V.copy(r.code, 'Code'); }, V.fail);
+        } }, V.icon('clock', 15)));
+        tbody.appendChild(h('tr', { class: it.is_default ? 'is-default' : null },
           h('td', { class: 'check' }, cb),
           h('td', { class: 'check' }, star),
-          h('td', null, h('a', { href: '#/identities/' + it.id }, it.label || '(no label)'), it.has_totp ? h('span', { class: 'pill grey small', title: 'Has TOTP' }, '2FA') : null),
-          h('td', { class: 'break' }, (it.sites && it.sites[0]) || h('span', { class: 'muted' }, 'no site')),
-          h('td', { class: 'break' }, it.alias ? [aliasDot(it.alias, alias), h('span', { class: 'mono' }, it.alias.address)] : h('span', { class: 'muted' }, 'none')),
-          h('td', { class: 'hide-phone break' }, dest ? dest.address : h('span', { class: 'muted' }, '')),
-          h('td', { class: 'hide-phone nowrap' }, alias && alias.last_inbound_at ? V.fmtAgo(alias.last_inbound_at) : h('span', { class: 'muted' }, 'never')),
-          h('td', { class: 'hide-phone nowrap' }, V.fmtDate(it.created_at))));
+          h('td', null, h('div', { class: 'cell' }, h('a', { href: '#/identities/' + it.id, class: 'strong' }, it.label || '(no label)'),
+            it.has_totp ? h('span', { class: 'pill accent', title: 'Has TOTP' }, '2FA') : null,
+            it.is_default ? h('span', { class: 'pill', title: 'Default identity' }, 'default') : null)),
+          h('td', { class: 'dim break' }, (it.sites && it.sites[0]) || h('span', { class: 'muted' }, 'no site')),
+          h('td', null, it.alias ? h('div', { class: 'cell' }, aliasDot(it.alias, alias), h('span', { class: 'mono' }, it.alias.address), heldN ? h('span', { class: 'pill warn' }, heldN + ' held') : null) : h('span', { class: 'muted' }, 'none')),
+          h('td', { class: 'hide-phone dim break' }, dest ? dest.address : ''),
+          h('td', { class: 'hide-phone nowrap' + (alias && alias.last_inbound_at ? '' : ' muted') }, V.fmtAgo(alias && alias.last_inbound_at)),
+          ops));
       });
-      this.tableWrap.appendChild(V.table([all, ['', 'check'], 'Label', 'Site', 'Alias', ['Destination', 'hide-phone'], ['Last inbound', 'hide-phone'], ['Created', 'hide-phone']], tbody));
+      this.tableWrap.appendChild(V.table([all, ['', 'check'], 'Label', 'Site', 'Alias', ['Destination', 'hide-phone'], ['Last mail', 'hide-phone'], ['', 'actions']], tbody));
       this.updateBulk();
     },
 
@@ -137,13 +169,12 @@
     },
 
     bulkDelete: function () {
-      var self = this;
       var ids = Object.keys(state.selected);
-      V.confirm('Move ' + V.plural(ids.length, 'identity') + ' to the trash? Their aliases stop receiving mail. You can restore them within 30 days.', 'Delete identities', 'Delete').then((ok) => {
+      V.confirm('Move ' + ids.length + (ids.length === 1 ? ' identity' : ' identities') + ' to the trash? Their aliases stop receiving mail. You can restore them within 30 days.', 'Delete identities', 'Delete').then((ok) => {
         if (!ok) return;
         return Promise.all(ids.map((id) => V.api('DELETE', '/v1/identities/' + id))).then(() => {
           state.selected = {};
-          V.toast(V.plural(ids.length, 'identity') + ' moved to trash');
+          V.toast(ids.length + (ids.length === 1 ? ' identity' : ' identities') + ' moved to trash');
           V.render();
         }, (e) => { V.toast(V.errorMessage(e), 'error'); V.render(); });
       });
@@ -182,7 +213,7 @@
           V.field('Label', label),
           V.field('Site', site, 'The site this identity is for. The extension matches on it.'),
           h('div', { class: 'field' }, h('label', null, 'Generate'),
-            h('div', { class: 'row' }, h('label', null, wantEmail, 'Email alias'), h('label', null, wantUser, 'Username'), h('label', null, wantPass, 'Password'))),
+            h('div', { class: 'row' }, h('label', { class: 'row' }, wantEmail, 'Email alias'), h('label', { class: 'row' }, wantUser, 'Username'), h('label', { class: 'row' }, wantPass, 'Password'))),
           V.field('Domain', domain, domains.length ? null : 'Add a domain under Settings before creating aliases.'),
           V.field('Destination', dest, dests.length ? null : 'Add and verify a destination under Settings to receive forwarded mail.'),
           V.field('Alias format', fmt));
