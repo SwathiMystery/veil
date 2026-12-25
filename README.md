@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="veil: one identity per site, none of them yours" width="100%">
+  <img src="docs/assets/hero.svg" alt="veil: one identity per site, none of them yours" width="100%">
 </p>
 
 <div align="center">
@@ -32,7 +32,7 @@ scripts/demo.sh
 A seeded instance at <http://127.0.0.1:8787>, password `demo-master-password-1`. Eight identities, a full inbox, two senders waiting for approval. No domain or account needed.
 
 <p align="center">
-  <img src="docs/assets/new-identity.gif" alt="Creating an identity: label, site, one click, alias plus username plus password" width="100%">
+  <img src="docs/assets/demo-new-identity.gif" alt="Creating an identity: label, site, one click, alias plus username plus password" width="100%">
 </p>
 
 <p align="center"><sub>One click. A fresh alias on your domain, a username, a password. Your real address never leaves the vault.</sub></p>
@@ -54,19 +54,19 @@ A seeded instance at <http://127.0.0.1:8787>, password `demo-master-password-1`.
 
 ## A tour
 
-<p align="center"><img src="docs/assets/identities.png" alt="Identities: every identity in one table" width="100%"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/screens/identities-dark.png"><img src="docs/assets/screens/identities-light.png" alt="Identities: every identity in one table" width="100%"></picture></p>
 <p align="center"><sub>Every identity in one table, with its alias, where mail goes, and what arrived last.</sub></p>
 
-<p align="center"><img src="docs/assets/identity-detail.png" alt="Identity detail: alias controls, credentials, live TOTP" width="100%"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/screens/identity-dark.png"><img src="docs/assets/screens/identity-light.png" alt="Identity detail: alias controls, credentials, live TOTP" width="100%"></picture></p>
 <p align="center"><sub>One identity, everything about it. Alias controls, credentials, a live two-factor code.</sub></p>
 
-<p align="center"><img src="docs/assets/inbox.png" alt="Inbox with a message open and a reply box sending from the alias" width="100%"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/screens/inbox-dark.png"><img src="docs/assets/screens/inbox-light.png" alt="Inbox with a message open and a reply box sending from the alias" width="100%"></picture></p>
 <p align="center"><sub>The inbox. Read, forward now, or reply as the alias.</sub></p>
 
 <table>
 <tr>
-<td width="50%"><img src="docs/assets/requests.png" alt="Requests queue with approve and block per sender"></td>
-<td width="50%"><img src="docs/assets/settings-domains.png" alt="Domains settings"></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/screens/requests-dark.png"><img src="docs/assets/screens/requests-light.png" alt="Requests queue with approve and block per sender" ></picture></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/screens/settings-dark.png"><img src="docs/assets/screens/settings-light.png" alt="Domains settings" ></picture></td>
 </tr>
 <tr>
 <td><sub>New senders wait for your decision.</sub></td>
@@ -76,18 +76,18 @@ A seeded instance at <http://127.0.0.1:8787>, password `demo-master-password-1`.
 
 <table>
 <tr>
-<td width="62%"><img src="docs/assets/identities-light.png" alt="Identities in light mode"></td>
-<td width="19%"><img src="docs/assets/phone-identities.png" alt="Identities on a phone"></td>
-<td width="19%"><img src="docs/assets/phone-inbox.png" alt="A message open on a phone"></td>
+<td width="62%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/screens/identities-light.png"><img src="docs/assets/screens/identities-dark.png" alt="Identities in the other theme"></picture></td>
+<td width="19%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/screens/phone-identities-dark.png"><img src="docs/assets/screens/phone-identities-light.png" alt="Identities on a phone"></picture></td>
+<td width="19%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/screens/phone-inbox-dark.png"><img src="docs/assets/screens/phone-inbox-light.png" alt="A message open on a phone"></picture></td>
 </tr>
 <tr>
-<td><sub>Light follows your system setting.</sub></td>
+<td><sub>Dark and light, following your system setting. The screens above match the theme you are reading this in; this one is the other.</sub></td>
 <td colspan="2"><sub>The same screens at phone width. A home-screen bookmark is the mobile app.</sub></td>
 </tr>
 </table>
 
 <p align="center">
-  <a href="docs/veil-overview.pdf"><img src="docs/assets/deck-cover.png" alt="veil overview deck" width="640"></a><br>
+  <a href="docs/veil-overview.pdf"><img src="docs/assets/overview-cover.png" alt="veil overview deck" width="640"></a><br>
   <sub>Prefer slides? <a href="docs/veil-overview.pdf">Eleven pages</a> on the problem, the product, security and who else does this.</sub>
 </p>
 
