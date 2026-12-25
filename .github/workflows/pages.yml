@@ -1,0 +1,36 @@
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths: [site/**, docs/assets/**, .github/workflows/pages.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: assemble
+        run: |
+          mkdir -p _site/assets/screens
+          cp site/index.html _site/
+          cp docs/assets/logo-mark-light.svg docs/assets/demo-new-identity-light.gif docs/assets/deck-cover-light.png _site/assets/
+          cp docs/assets/screens/identities-light.png docs/assets/screens/inbox-light.png _site/assets/screens/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

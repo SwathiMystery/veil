@@ -16,7 +16,7 @@ Masked email, passwords and two-factor codes, on your own domain, in one small p
 [![Binary](https://img.shields.io/badge/binary-14%20MB%20static-2ea44f)](#footprint)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[Try it](#try-it-in-60-seconds) | [Tour](#a-tour) | [How it works](#how-mail-reaches-veil) | [Who else does this](#who-else-does-this) | [Get started](#get-started) | [Security](#security) | [Docs](docs/)
+[Download](https://swathimystery.github.io/veil/) | [Try it](#try-it-in-60-seconds) | [Tour](#a-tour) | [How it works](#how-mail-reaches-veil) | [Who else does this](#who-else-does-this) | [Get started](#get-started) | [Security](#security) | [Docs](docs/)
 
 </div>
 
@@ -124,16 +124,23 @@ What veil adds: a full login per site (email, username, password, two-factor) ra
 
 ## Get started
 
-Needs a domain on Cloudflare and Go 1.26 or a [release binary](https://github.com/SwathiMystery/veil/releases).
+**Install** (macOS and Linux; downloads the right build and checks its checksum):
 
 ```bash
-make build
-./dist/veil init --data ~/.veil --recovery-kit ~/veil-recovery-kit.txt
-./dist/veil serve --data ~/.veil &
-./dist/veil secret set cf_api_token
-./dist/veil dest add email you@gmail.com
-./dist/veil domain add example.com --backend cloudflare_rules
-./dist/veil identity new shop.example --label "Some shop"
+curl -fsSL https://raw.githubusercontent.com/SwathiMystery/veil/main/scripts/install.sh | sh
+```
+
+Or `brew install SwathiMystery/tap/veil`, or `docker run -d -v veil-data:/data -p 127.0.0.1:8787:8787 ghcr.io/swathimystery/veil`, or pick a file on the [download page](https://swathimystery.github.io/veil/). Windows users: the zip is there too.
+
+**Connect a domain** (needs a domain on Cloudflare):
+
+```bash
+veil init --data ~/.veil --recovery-kit ~/veil-recovery-kit.txt
+veil serve --data ~/.veil &
+veil secret set cf_api_token
+veil dest add email you@gmail.com
+veil domain add example.com --backend cloudflare_rules
+veil identity new shop.example --label "Some shop"
 ```
 
 Then load `extension/` unpacked in Chrome and pair it from Settings.

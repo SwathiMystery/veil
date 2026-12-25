@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>veil: a new email and password for every website you use</title>
+<meta name="description" content="Self-hosted identity masking. Masked email addresses, passwords and two-factor codes for every website, in one small program you run yourself. Free and open source.">
+<link rel="icon" href="assets/logo-mark-light.svg">
+<meta property="og:title" content="veil">
+<meta property="og:description" content="A new email and password for every website you use. Self-hosted, free, open source.">
+<meta property="og:image" content="https://swathimystery.github.io/veil/assets/deck-cover-light.png">
+<style>
+  :root { --bg: #f6f7fb; --surface: #ffffff; --border: rgba(11,14,23,0.12); --text: #0b0e17; --text-2: #3f4866; --muted: #596380; --link: #3f4ddb; --g1: #5b6cf2; --g2: #2ec4b6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--link); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 24px; letter-spacing: -1px; }
+  .logo img { width: 30px; height: 30px; }
+  nav a { margin-left: 18px; text-decoration: none; color: var(--text-2); font-weight: 500; }
+  .hero { padding: 48px 0 24px; }
+  h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.02; letter-spacing: -0.04em; margin: 0 0 16px; font-weight: 800; }
+  h1 span { color: var(--muted); }
+  .lead { font-size: 19px; color: var(--text-2); max-width: 640px; margin: 0 0 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 12px; font-weight: 600; text-decoration: none; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+  .btn.primary { border: 0; background: linear-gradient(135deg, var(--g1), var(--g2)); color: #07090f; }
+  .small { font-size: 13px; color: var(--muted); }
+  .cmd { margin: 22px 0 0; display: flex; align-items: center; gap: 10px; background: #0f131d; color: #e3e7f3; border-radius: 12px; padding: 12px 14px; font: 14px ui-monospace, Menlo, monospace; overflow-x: auto; }
+  .cmd code { white-space: nowrap; }
+  .cmd button { margin-left: auto; font: 600 12px Inter, system-ui, sans-serif; color: #e3e7f3; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+  .shot { width: 100%; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(11,14,23,0.10); display: block; margin: 40px 0 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 36px 0; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--text-2); font-size: 15px; }
+  h2 { font-size: 28px; letter-spacing: -0.02em; margin: 48px 0 12px; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  td, th { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 15px; }
+  th { font: 600 11px ui-monospace, Menlo, monospace; letter-spacing: 2px; color: var(--muted); }
+  footer { padding: 48px 0 40px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="./"><img src="assets/logo-mark-light.svg" alt="">veil</a>
+    <nav><a href="#downloads">Downloads</a><a href="https://github.com/SwathiMystery/veil/blob/main/docs/SETUP_10_MIN.md">Setup guide</a><a href="https://github.com/SwathiMystery/veil">GitHub</a></nav>
+  </header>
+
+  <section class="hero">
+    <h1>A new email and password<br><span>for every website you use.</span></h1>
+    <p class="lead">Masked email addresses, passwords and two-factor codes for every website, kept in one small program you run on your own machine. Free and open source.</p>
+    <div class="cta">
+      <a class="btn primary" id="dl" href="https://github.com/SwathiMystery/veil/releases/latest">Download</a>
+      <a class="btn" href="#downloads">All platforms</a>
+      <span class="small" id="dlnote">14 MB, no installer, no account.</span>
+    </div>
+    <div class="cmd"><code id="cmd">curl -fsSL https://raw.githubusercontent.com/SwathiMystery/veil/main/scripts/install.sh | sh</code><button type="button" id="copy">Copy</button></div>
+    <p class="small">On macOS and Linux the one line above downloads the right build, checks its signature file and puts <code>veil</code> on your PATH.</p>
+    <img class="shot" src="assets/demo-new-identity-light.gif" alt="Creating an identity in veil: label, site, one click, alias plus username plus password">
+    <p class="small">One click. A fresh alias on your domain, a username, a password. Your real address never leaves the vault.</p>
+  </section>
+
+  <div class="grid">
+    <div class="card"><h3>One login per site</h3><p>Alias, username, password with history, two-factor code, notes and custom fields in one record.</p></div>
+    <div class="card"><h3>Mail on your own domain</h3><p>Forwards to your real inbox. Switch it off, hold new senders for approval, or lock an alias.</p></div>
+    <div class="card"><h3>Reply as the alias</h3><p>Answer from Gmail and the reply goes out as the alias. The website never sees you.</p></div>
+    <div class="card"><h3>Yours to keep</h3><p>One 14 MB binary, one SQLite file, encrypted at rest. No account, no subscription, no telemetry.</p></div>
+  </div>
+
+  <img class="shot" src="assets/screens/identities-light.png" alt="The identities screen">
+  <img class="shot" src="assets/screens/inbox-light.png" alt="The inbox with a message open">
+
+  <h2 id="downloads">Downloads</h2>
+  <p class="small">Links always point at the latest release. Checksums are in <a href="https://github.com/SwathiMystery/veil/releases/latest/download/SHA256SUMS">SHA256SUMS</a>. Release notes on <a href="https://github.com/SwathiMystery/veil/releases">GitHub</a>.</p>
+  <table>
+    <tr><th>Platform</th><th>File</th><th>Then</th></tr>
+    <tr><td>macOS, Apple silicon</td><td><a href="https://github.com/SwathiMystery/veil/releases/latest/download/veil-darwin-arm64.tar.gz">veil-darwin-arm64.tar.gz</a></td><td rowspan="2">Unpack, then <code>xattr -d com.apple.quarantine veil</code> once, because the binary is not notarised yet. The install command above avoids this.</td></tr>
+    <tr><td>macOS, Intel</td><td><a href="https://github.com/SwathiMystery/veil/releases/latest/download/veil-darwin-amd64.tar.gz">veil-darwin-amd64.tar.gz</a></td></tr>
+    <tr><td>Linux, x86-64</td><td><a href="https://github.com/SwathiMystery/veil/releases/latest/download/veil-linux-amd64.tar.gz">veil-linux-amd64.tar.gz</a></td><td rowspan="2">Unpack and run <code>./veil init</code>.</td></tr>
+    <tr><td>Linux, ARM64 (Raspberry Pi 4 and 5)</td><td><a href="https://github.com/SwathiMystery/veil/releases/latest/download/veil-linux-arm64.tar.gz">veil-linux-arm64.tar.gz</a></td></tr>
+    <tr><td>Windows, x86-64</td><td><a href="https://github.com/SwathiMystery/veil/releases/latest/download/veil-windows-amd64.zip">veil-windows-amd64.zip</a></td><td>Unzip and run <code>veil.exe init</code> in a terminal.</td></tr>
+    <tr><td>Homebrew</td><td colspan="2"><code>brew install SwathiMystery/tap/veil</code></td></tr>
+    <tr><td>Docker</td><td colspan="2"><code>docker run -d --name veil -v veil-data:/data -p 127.0.0.1:8787:8787 ghcr.io/swathimystery/veil</code></td></tr>
+  </table>
+
+  <h2>After the download</h2>
+  <p class="lead" style="font-size:16px">Run <code>veil init</code> once (it prints a recovery key: keep it), then <code>veil serve</code> and open <a href="http://127.0.0.1:8787">127.0.0.1:8787</a>. The <a href="https://github.com/SwathiMystery/veil/blob/main/docs/SETUP_10_MIN.md">ten minute guide</a> connects a domain on Cloudflare so aliases forward to your real inbox. Want to try it before connecting anything? Clone the repository and run <code>scripts/demo.sh</code> for a seeded instance.</p>
+
+  <footer>veil is MIT licensed. Source, issues and the full documentation on <a href="https://github.com/SwathiMystery/veil">GitHub</a>.</footer>
+</div>
+<script>
+(function () {
+  var base = 'https://github.com/SwathiMystery/veil/releases/latest/download/';
+  var ua = navigator.userAgent, p = navigator.platform || '';
+  var dl = document.getElementById('dl'), note = document.getElementById('dlnote');
+  if (/Mac/.test(p)) {
+    dl.textContent = 'Download for macOS'; dl.href = '#downloads';
+    note.textContent = 'Pick Apple silicon or Intel below, or use the one line install.';
+  } else if (/Win/.test(p)) {
+    dl.textContent = 'Download for Windows'; dl.href = base + 'veil-windows-amd64.zip';
+  } else if (/Linux/.test(p) && !/Android/.test(ua)) {
+    var arm = /aarch64|arm64/.test(ua);
+    dl.textContent = 'Download for Linux' + (arm ? ' (ARM64)' : ''); dl.href = base + (arm ? 'veil-linux-arm64.tar.gz' : 'veil-linux-amd64.tar.gz');
+  } else {
+    dl.textContent = 'All downloads'; dl.href = '#downloads';
+    note.textContent = 'veil runs on a Mac, Linux box or Windows PC. Open this page there.';
+  }
+  document.getElementById('copy').addEventListener('click', function () {
+    navigator.clipboard.writeText(document.getElementById('cmd').textContent).then(function () {
+      var b = document.getElementById('copy'); b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+    });
+  });
+})();
+</script>
+</body>
+</html>

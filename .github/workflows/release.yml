@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  packages: write
 
 jobs:
   build:
@@ -46,11 +47,21 @@ jobs:
           go build -trimpath -ldflags "-s -w -X github.com/SwathiMystery/veil/internal/version.Version=${VERSION} -X github.com/SwathiMystery/veil/internal/version.Commit=${COMMIT}" -o "dist/${OUT}/veil${EXT}" ./cmd/veil
           cp LICENSE NOTICE README.md "dist/${OUT}/"
           cp -r extension "dist/${OUT}/extension"
-          cd dist && tar -czf "${OUT}.tar.gz" "${OUT}" && rm -rf "${OUT}"
+          cd dist
+          if [ "$GOOS" = "windows" ]; then
+            zip -qr "${OUT}.zip" "${OUT}"
+            cp "${OUT}.zip" "veil-${GOOS}-${GOARCH}.zip"
+          else
+            tar -czf "${OUT}.tar.gz" "${OUT}"
+            cp "${OUT}.tar.gz" "veil-${GOOS}-${GOARCH}.tar.gz"
+          fi
+          rm -rf "${OUT}"
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.goos }}-${{ matrix.goarch }}
-          path: dist/*.tar.gz
+          path: |
+            dist/*.tar.gz
+            dist/*.zip
 
   release:
     needs: build
@@ -61,11 +72,40 @@ jobs:
           path: dist
           merge-multiple: true
       - name: checksums
-        run: cd dist && sha256sum *.tar.gz > SHA256SUMS
+        run: cd dist && sha256sum *.tar.gz *.zip > SHA256SUMS
       - uses: softprops/action-gh-release@v2
         with:
           files: |
             dist/*.tar.gz
+            dist/*.zip
             dist/SHA256SUMS
           generate_release_notes: true
           prerelease: ${{ contains(github.ref_name, '-') }}
+
+  image:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: image name
+        id: name
+        run: echo "image=ghcr.io/$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          build-args: |
+            VERSION=${{ github.ref_name }}
+            COMMIT=${{ github.sha }}
+          tags: |
+            ${{ steps.name.outputs.image }}:${{ github.ref_name }}
+            ${{ steps.name.outputs.image }}:latest
