@@ -7,8 +7,9 @@
 :root { --bg: #07090f; --surface: #0f131d; --surface-2: #151b28; --sidebar: #0a0d15; --border: rgba(255,255,255,0.08); --border-strong: rgba(255,255,255,0.14); --text: #f2f4fb; --text-2: #a7afc9; --muted: #7b84a3; --link: #9aa8ff; --grad-1: #7c8cff; --grad-2: #5ee7df; --ok: #6ee7b7; --warn: #f5c56b; --danger: #ff8a8a; --star: #f5c56b; --on-warn: #07090f; --shadow: none; --grad: linear-gradient(135deg, var(--grad-1), var(--grad-2)); --ring: 0 0 0 3px rgba(124,140,255,0.22); --display: "Bricolage Grotesque", Inter, system-ui, sans-serif; --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, "JetBrains Mono", Menlo, monospace; color-scheme: dark; }
 
 @media (prefers-color-scheme: light) {
-  :root { --bg: #edf0f7; --surface: #ffffff; --surface-2: #e9ecf4; --sidebar: #e4e8f1; --border: rgba(11,14,23,0.12); --border-strong: rgba(11,14,23,0.22); --text: #0b0e17; --text-2: #3f4866; --muted: #596380; --link: #3f4ddb; --grad-1: #5b6cf2; --grad-2: #2ec4b6; --ok: #0c7556; --warn: #8f5e12; --danger: #c23b3b; --on-warn: #ffffff; --star: #d99a0b; --shadow: 0 8px 24px rgba(11,14,23,0.10); color-scheme: light; }
+  :root:not([data-theme="dark"]) { --bg: #edf0f7; --surface: #ffffff; --surface-2: #e9ecf4; --sidebar: #e4e8f1; --border: rgba(11,14,23,0.12); --border-strong: rgba(11,14,23,0.22); --text: #0b0e17; --text-2: #3f4866; --muted: #596380; --link: #3f4ddb; --grad-1: #5b6cf2; --grad-2: #2ec4b6; --ok: #0c7556; --warn: #8f5e12; --danger: #c23b3b; --on-warn: #ffffff; --star: #d99a0b; --shadow: 0 8px 24px rgba(11,14,23,0.10); color-scheme: light; }
 }
+:root[data-theme="light"] { --bg: #edf0f7; --surface: #ffffff; --surface-2: #e9ecf4; --sidebar: #e4e8f1; --border: rgba(11,14,23,0.12); --border-strong: rgba(11,14,23,0.22); --text: #0b0e17; --text-2: #3f4866; --muted: #596380; --link: #3f4ddb; --grad-1: #5b6cf2; --grad-2: #2ec4b6; --ok: #0c7556; --warn: #8f5e12; --danger: #c23b3b; --on-warn: #ffffff; --star: #d99a0b; --shadow: 0 8px 24px rgba(11,14,23,0.10); color-scheme: light; }
 
 * { box-sizing: border-box; }
 

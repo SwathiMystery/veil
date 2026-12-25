@@ -22,7 +22,7 @@ the extension popup, the README banner and the deck cover.
 
 ## Colour
 
-Dark is the default; light follows prefers-color-scheme.
+Dark is the default; light follows prefers-color-scheme. Settings offers an Appearance preference (System, Light, Dark) kept per browser as a data-theme attribute on the root.
 
 | Token | Dark | Light |
 |---|---|---|

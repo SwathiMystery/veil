@@ -10,10 +10,10 @@
   @font-face { font-family: "Bricolage Grotesque Local"; font-weight: 800; font-style: normal; src: url("../../ui/fonts/bricolage-grotesque-800.woff2") format("woff2"); }
   @page { size: 1280px 720px; margin: 0; }
   :root {
-    --bg: #07090f; --surface: #0f131d; --surface-2: #151b28; --sidebar: #0a0d15;
-    --border: rgba(255,255,255,0.08); --border-strong: rgba(255,255,255,0.14);
-    --text: #f2f4fb; --text-2: #a7afc9; --muted: #7b84a3; --dim: #3c4663; --link: #9aa8ff;
-    --grad-1: #7c8cff; --grad-2: #5ee7df; --ok: #6ee7b7; --warn: #f5c56b; --danger: #ff8a8a;
+    --bg: #f6f7fb; --surface: #ffffff; --surface-2: #e9ecf4; --sidebar: #e4e8f1;
+    --border: rgba(11,14,23,0.12); --border-strong: rgba(11,14,23,0.22);
+    --text: #0b0e17; --text-2: #3f4866; --muted: #596380; --dim: #c9cfe0; --link: #3f4ddb;
+    --grad-1: #5b6cf2; --grad-2: #2ec4b6; --ok: #0c7556; --warn: #8f5e12; --danger: #c23b3b;
     --display: "Bricolage Grotesque", "Bricolage Grotesque Local", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --body: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
@@ -37,7 +37,7 @@
   .dim { color: var(--muted); }
   h3 { font-size: 20px; letter-spacing: -0.5px; line-height: 1.2; margin: 0 0 10px; }
   p, li { font-size: 19px; line-height: 1.5; color: var(--text-2); margin: 0 0 12px; }
-  p.lead { font-size: 24px; line-height: 1.4; color: #c2c8dd; letter-spacing: -0.2px; }
+  p.lead { font-size: 24px; line-height: 1.4; color: var(--text-2); letter-spacing: -0.2px; }
   .muted { color: var(--muted); }
   b { color: var(--text); font-weight: 600; }
   ul { margin: 0; padding-left: 0; list-style: none; }
@@ -47,18 +47,18 @@
   /* layout */
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
   .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px 24px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px 24px; box-shadow: 0 8px 24px rgba(11,14,23,0.06); }
   .card p, .card li { font-size: 16.5px; line-height: 1.45; }
   .card p:last-child { margin-bottom: 0; }
   .card .tag { font: 500 10px/1 var(--mono); letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin: 0 0 12px; }
   .shot { border-radius: 14px; border: 1px solid var(--border-strong); display: block; background: var(--surface); }
-  .pill { display: inline-flex; align-items: center; font: 500 11px/1 var(--mono); letter-spacing: 2px; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); color: #c2c8dd; margin-right: 8px; }
+  .pill { display: inline-flex; align-items: center; font: 500 11px/1 var(--mono); letter-spacing: 2px; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(11,14,23,0.16); color: var(--text-2); margin-right: 8px; }
 
   table { border-collapse: collapse; width: 100%; }
   th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); font-size: 15px; line-height: 1.3; vertical-align: top; color: var(--text-2); }
   th { font: 500 10px/1 var(--mono); letter-spacing: 2px; text-transform: uppercase; color: var(--muted); padding-bottom: 12px; }
   td.ok { color: var(--ok); } td.no { color: var(--danger); }
-  tr.veil td { background: rgba(124,140,255,0.06); color: var(--text); }
+  tr.veil td { background: rgba(91,108,242,0.08); color: var(--text); }
   tr.veil td:first-child { border-left: 2px solid var(--grad-1); border-radius: 0; }
   tr.veil td.ok { color: var(--ok); }
 
@@ -66,8 +66,8 @@
   table.cmp th { font-size: 10px; padding-bottom: 10px; }
   table.cmp col.c1 { width: 13%; } table.cmp col.c2 { width: 25%; } table.cmp col.c3 { width: 12%; } table.cmp col.c4 { width: 10%; }
   table.cmp col.c5 { width: 10%; } table.cmp col.c6 { width: 9%; } table.cmp col.c7 { width: 11%; } table.cmp col.c8 { width: 10%; }
-  code { font-family: var(--mono); font-size: 0.9em; color: #dfe6ff; background: var(--surface-2); padding: 2px 6px; border-radius: 6px; }
-  pre { background: var(--sidebar); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; font: 500 14.5px/1.55 var(--mono); color: #dfe6ff; margin: 0; }
+  code { font-family: var(--mono); font-size: 0.9em; color: var(--text); background: var(--surface-2); padding: 2px 6px; border-radius: 6px; }
+  pre { background: var(--sidebar); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; font: 500 14.5px/1.55 var(--mono); color: var(--text); margin: 0; }
   .big { font-size: 64px; letter-spacing: -3px; line-height: 1; }
   .stat p { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
 
@@ -81,7 +81,7 @@
   .word { font-family: var(--display); font-weight: 800; font-size: 30px; letter-spacing: -1.4px; line-height: 1; }
   .brandrow .meta { font: 500 11px/1 var(--mono); letter-spacing: 3px; color: var(--muted); margin-left: 8px; }
   .hero { display: flex; flex-direction: column; gap: 22px; position: relative; max-width: 760px; }
-  .hero p { font-size: 21px; line-height: 1.5; color: #c2c8dd; max-width: 640px; margin: 0; }
+  .hero p { font-size: 21px; line-height: 1.5; color: var(--text-2); max-width: 640px; margin: 0; }
   .cover .foot { position: relative; left: auto; bottom: auto; display: flex; align-items: center; gap: 18px; font: 400 14px/1 var(--body); letter-spacing: 0; color: var(--muted); }
   .cover .foot .mono { font-family: var(--mono); }
   .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--dim); display: inline-block; }
@@ -98,9 +98,9 @@
   <div class="glow g2" aria-hidden="true"></div>
   <svg class="mark" viewBox="0 0 120 120" role="img" aria-label="veil mark">
     <defs><linearGradient id="sg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c8cff"/><stop offset="1" stop-color="#5ee7df"/></linearGradient><clipPath id="sc1"><rect x="56" y="12" width="52" height="96" rx="24" transform="rotate(-12 82 60)"/></clipPath></defs>
-    <circle cx="46" cy="60" r="33" fill="none" stroke="#f2f4fb" stroke-width="10"/>
+    <circle cx="46" cy="60" r="33" fill="none" stroke="#0b0e17" stroke-width="10"/>
     <rect x="56" y="12" width="52" height="96" rx="24" transform="rotate(-12 82 60)" fill="url(#sg1)"/>
-    <circle cx="46" cy="60" r="33" fill="none" stroke="#07090f" stroke-width="10" opacity="0.22" clip-path="url(#sc1)"/>
+    <circle cx="46" cy="60" r="33" fill="none" stroke="#f6f7fb" stroke-width="10" opacity="0.22" clip-path="url(#sc1)"/>
   </svg>
   <div class="brandrow">
     <span class="word">veil</span>

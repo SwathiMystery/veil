@@ -498,7 +498,16 @@
     });
   }
 
+  // Appearance: "system" (default), "light" or "dark", kept per browser.
+  function applyTheme(t) {
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    else document.documentElement.removeAttribute('data-theme');
+  }
+  function getTheme() { try { return localStorage.getItem('veil.theme') || 'system'; } catch (e) { return 'system'; } }
+  function setTheme(t) { try { if (t === 'system') localStorage.removeItem('veil.theme'); else localStorage.setItem('veil.theme', t); } catch (e) {} applyTheme(t); }
+
   function boot() {
+    applyTheme(getTheme());
     document.getElementById('lock-btn').addEventListener('click', () => {
       api('POST', '/v1/vault/lock').then(() => {
         if (Veil.state.session) Veil.state.session.locked = true;
@@ -626,7 +635,7 @@
   }
 
   Object.assign(Veil, {
-    h: h, append: append, clear: clear, tpl: tpl, btn: btn, fail: fail, done: done, option: option, select: select, field: field, checkbox: checkbox,
+    h: h, append: append, clear: clear, tpl: tpl, btn: btn, getTheme: getTheme, setTheme: setTheme, fail: fail, done: done, option: option, select: select, field: field, checkbox: checkbox,
     fmtTime: fmtTime, fmtDate: fmtDate, fmtAgo: fmtAgo, fmtBytes: fmtBytes, plural: plural, debounce: debounce,
     toast: toast, copy: copy, download: download, downloadText: downloadText,
     confirm: confirmDialog, modal: modal, promptUnlock: promptUnlock,

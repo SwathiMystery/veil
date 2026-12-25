@@ -7,60 +7,60 @@
     .display{font-family:'Bricolage Grotesque', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;font-weight:800}
     .body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif}
     .mono{font-family:'JetBrains Mono', ui-monospace, Menlo, monospace}
-    .pills text{font-family:'JetBrains Mono', ui-monospace, Menlo, monospace;font-size:11px;letter-spacing:2px;fill:#c2c8dd}
+    .pills text{font-family:'JetBrains Mono', ui-monospace, Menlo, monospace;font-size:11px;letter-spacing:2px;fill:#3f4866}
   </style>
   <defs>
     <radialGradient id="glow1"><stop offset="0" stop-color="#7c8cff"/><stop offset="1" stop-color="#7c8cff" stop-opacity="0"/></radialGradient>
     <radialGradient id="glow2"><stop offset="0" stop-color="#5ee7df"/><stop offset="1" stop-color="#5ee7df" stop-opacity="0"/></radialGradient>
     <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c8cff"/><stop offset="1" stop-color="#5ee7df"/></linearGradient><clipPath id="bc1"><rect x="56" y="12" width="52" height="96" rx="24" transform="rotate(-12 82 60)"/></clipPath>
-    <filter id="cardShadow" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="30" stdDeviation="40" flood-color="#000000" flood-opacity="0.5"/></filter>
+    <filter id="cardShadow" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="30" stdDeviation="40" flood-color="#000000" flood-opacity="0.12"/></filter>
   </defs>
 
-  <rect width="1280" height="360" fill="#07090f"/>
+  <rect width="1280" height="360" fill="#f6f7fb"/>
   <circle cx="740" cy="100" r="320" fill="url(#glow1)" opacity="0.22"/>
   <circle cx="1160" cy="340" r="280" fill="url(#glow2)" opacity="0.18"/>
 
-  <g transform="translate(64 31) scale(0.3333)"><circle cx="46" cy="60" r="33" fill="none" stroke="#f2f4fb" stroke-width="10"/><rect x="56" y="12" width="52" height="96" rx="24" transform="rotate(-12 82 60)" fill="url(#bg1)"/><circle cx="46" cy="60" r="33" fill="none" stroke="#07090f" stroke-width="10" opacity="0.22" clip-path="url(#bc1)"/></g>
-  <text class="display" x="116" y="63" font-size="34" letter-spacing="-1.8" fill="#f2f4fb">veil</text>
+  <g transform="translate(64 31) scale(0.3333)"><circle cx="46" cy="60" r="33" fill="none" stroke="#0b0e17" stroke-width="10"/><rect x="56" y="12" width="52" height="96" rx="24" transform="rotate(-12 82 60)" fill="url(#bg1)"/><circle cx="46" cy="60" r="33" fill="none" stroke="#f6f7fb" stroke-width="10" opacity="0.22" clip-path="url(#bc1)"/></g>
+  <text class="display" x="116" y="63" font-size="34" letter-spacing="-1.8" fill="#0b0e17">veil</text>
 
-  <text class="display" font-size="50" letter-spacing="-2.4" fill="#f2f4fb"><tspan x="64" y="128">One identity per site.</tspan><tspan x="64" y="177" fill="#7b84a3">None of them yours.</tspan></text>
+  <text class="display" font-size="50" letter-spacing="-2.4" fill="#0b0e17"><tspan x="64" y="128">One identity per site.</tspan><tspan x="64" y="177" fill="#596380">None of them yours.</tspan></text>
 
-  <text class="body" font-size="17" fill="#c2c8dd"><tspan x="64" y="223">Masked email aliases, passwords, two-factor codes and a private</tspan><tspan x="64" y="248.5">inbox for every signup, in one 14 MB binary you run yourself. Open</tspan><tspan x="64" y="274">source, MIT.</tspan></text>
+  <text class="body" font-size="17" fill="#3f4866"><tspan x="64" y="223">Masked email aliases, passwords, two-factor codes and a private</tspan><tspan x="64" y="248.5">inbox for every signup, in one 14 MB binary you run yourself. Open</tspan><tspan x="64" y="274">source, MIT.</tspan></text>
 
   <g class="pills">
-    <rect x="64" y="300" width="84" height="29" rx="14.5" fill="none" stroke="rgba(255,255,255,0.12)"/><text x="106.0" y="318.5" text-anchor="middle">ALIASES</text>
-    <rect x="156" y="300" width="67" height="29" rx="14.5" fill="none" stroke="rgba(255,255,255,0.12)"/><text x="189.5" y="318.5" text-anchor="middle">INBOX</text>
-    <rect x="231" y="300" width="144" height="29" rx="14.5" fill="none" stroke="rgba(255,255,255,0.12)"/><text x="303.0" y="318.5" text-anchor="middle">REPLY AS ALIAS</text>
-    <rect x="383" y="300" width="162" height="29" rx="14.5" fill="none" stroke="rgba(255,255,255,0.12)"/><text x="464.0" y="318.5" text-anchor="middle">PASSWORDS + TOTP</text>
-    <rect x="553" y="300" width="101" height="29" rx="14.5" fill="none" stroke="rgba(255,255,255,0.12)"/><text x="603.5" y="318.5" text-anchor="middle">EXTENSION</text>
-    <rect x="662" y="300" width="50" height="29" rx="14.5" fill="none" stroke="rgba(255,255,255,0.12)"/><text x="687.0" y="318.5" text-anchor="middle">CLI</text>
+    <rect x="64" y="300" width="84" height="29" rx="14.5" fill="none" stroke="rgba(11,14,23,0.16)"/><text x="106.0" y="318.5" text-anchor="middle">ALIASES</text>
+    <rect x="156" y="300" width="67" height="29" rx="14.5" fill="none" stroke="rgba(11,14,23,0.16)"/><text x="189.5" y="318.5" text-anchor="middle">INBOX</text>
+    <rect x="231" y="300" width="144" height="29" rx="14.5" fill="none" stroke="rgba(11,14,23,0.16)"/><text x="303.0" y="318.5" text-anchor="middle">REPLY AS ALIAS</text>
+    <rect x="383" y="300" width="162" height="29" rx="14.5" fill="none" stroke="rgba(11,14,23,0.16)"/><text x="464.0" y="318.5" text-anchor="middle">PASSWORDS + TOTP</text>
+    <rect x="553" y="300" width="101" height="29" rx="14.5" fill="none" stroke="rgba(11,14,23,0.16)"/><text x="603.5" y="318.5" text-anchor="middle">EXTENSION</text>
+    <rect x="662" y="300" width="50" height="29" rx="14.5" fill="none" stroke="rgba(11,14,23,0.16)"/><text x="687.0" y="318.5" text-anchor="middle">CLI</text>
   </g>
 
   <g class="card">
-    <rect x="836" y="53" width="380" height="254" rx="20" fill="rgba(15,19,29,0.86)" stroke="rgba(255,255,255,0.10)" filter="url(#cardShadow)"/>
-    <text class="mono" x="858" y="83" font-size="10" letter-spacing="2" fill="#7b84a3">IDENTITY</text>
-    <text class="display" x="858" y="108" font-size="24" letter-spacing="-0.8" fill="#f2f4fb">Netflix</text>
+    <rect x="836" y="53" width="380" height="254" rx="20" fill="#ffffff" stroke="rgba(11,14,23,0.12)" filter="url(#cardShadow)"/>
+    <text class="mono" x="858" y="83" font-size="10" letter-spacing="2" fill="#596380">IDENTITY</text>
+    <text class="display" x="858" y="108" font-size="24" letter-spacing="-0.8" fill="#0b0e17">Netflix</text>
     <rect x="1102" y="83" width="92" height="25" rx="12.5" fill="rgba(124,140,255,0.12)" stroke="rgba(124,140,255,0.32)"/>
-    <text class="body" x="1148" y="99.5" text-anchor="middle" font-size="12" font-weight="600" fill="#c3ccff">netflix.com</text>
+    <text class="body" x="1148" y="99.5" text-anchor="middle" font-size="12" font-weight="600" fill="#3f4ddb">netflix.com</text>
 
-    <g class="body" font-size="13.5" fill="#7b84a3">
+    <g class="body" font-size="13.5" fill="#596380">
       <text x="858" y="146">alias</text>
       <text x="858" y="175">user</text>
       <text x="858" y="204">pass</text>
       <text x="858" y="236">totp</text>
     </g>
-    <circle cx="926" cy="141.5" r="4" fill="#6ee7b7"/>
-    <g class="mono" font-size="13.5" fill="#f2f4fb">
+    <circle cx="926" cy="141.5" r="4" fill="#0c7556"/>
+    <g class="mono" font-size="13.5" fill="#0b0e17">
       <text x="938" y="146">void.herbs45@yourdomain.com</text>
       <text x="922" y="175">tracewater19</text>
       <text x="922" y="204" letter-spacing="3">************</text>
     </g>
-    <circle cx="931" cy="231" r="7.2" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2.7"/>
+    <circle cx="931" cy="231" r="7.2" fill="none" stroke="rgba(11,14,23,0.16)" stroke-width="2.7"/>
     <circle cx="931" cy="231" r="7.2" fill="none" stroke="#5ee7df" stroke-width="2.7" stroke-dasharray="9 36.2" stroke-linecap="round" transform="rotate(-90 931 231)"/>
-    <text class="mono" x="950" y="238" font-size="20" font-weight="500" letter-spacing="3" fill="#f2f4fb">443 826</text>
-    <text class="body" x="1065" y="235" font-size="12" fill="#7b84a3">6 s</text>
+    <text class="mono" x="950" y="238" font-size="20" font-weight="500" letter-spacing="3" fill="#0b0e17">443 826</text>
+    <text class="body" x="1065" y="235" font-size="12" fill="#596380">6 s</text>
 
-    <line x1="858" y1="258.5" x2="1194" y2="258.5" stroke="rgba(255,255,255,0.08)"/>
-    <text class="body" x="858" y="282" font-size="12.5" fill="#a7afc9">Forwarding on<tspan dx="8" fill="#3c4663">|</tspan><tspan dx="8">Policy: approval</tspan><tspan dx="8" fill="#3c4663">|</tspan><tspan dx="8" fill="#f5c56b">2 held</tspan></text>
+    <line x1="858" y1="258.5" x2="1194" y2="258.5" stroke="rgba(11,14,23,0.10)"/>
+    <text class="body" x="858" y="282" font-size="12.5" fill="#4a5370">Forwarding on<tspan dx="8" fill="#c9cfe0">|</tspan><tspan dx="8">Policy: approval</tspan><tspan dx="8" fill="#c9cfe0">|</tspan><tspan dx="8" fill="#8f5e12">2 held</tspan></text>
   </g>
 </svg>

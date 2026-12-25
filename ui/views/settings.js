@@ -56,6 +56,12 @@
             B({ onClick: () => { self.rotateRecovery(); } }, 'Rotate recovery key')),
           h('p', { class: 'small muted' }, 'Changing the password keeps every session and token. Recovering with the recovery key (from the unlock screen) sets a new password and revokes every session and API token: the extension must be paired again and CLI or SMTP tokens created anew.')));
 
+        var theme = V.select({ onChange: () => { V.setTheme(theme.value); V.toast('Appearance saved'); } },
+          [['system', 'Follow the system'], ['light', 'Light'], ['dark', 'Dark']], V.getTheme());
+        pane.appendChild(h('div', { class: 'card' },
+          h('h2', null, 'Appearance'),
+          V.field('Theme', theme, 'Kept in this browser only. Dark is the default when the system setting is dark.')));
+
         pane.appendChild(h('div', { class: 'card' },
           h('h2', null, 'Headless unlock'),
           toggle('Unlock automatically at start with a device key', status.device_key, (on) => { self.deviceKey(on); },
