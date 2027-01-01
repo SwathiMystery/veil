@@ -29,7 +29,7 @@ jobs:
           cp site/index.html _site/
           cp docs/assets/logo-mark-light.svg docs/assets/demo-new-identity-light.gif docs/assets/deck-cover-light.png _site/assets/
           cp docs/assets/screens/identities-light.png docs/assets/screens/inbox-light.png _site/assets/screens/
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deployment
